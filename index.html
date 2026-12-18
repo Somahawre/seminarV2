@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050608">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Electronegativity seminar</title>
+<meta name="claude:search" content="An 11-slide chemistry seminar deck on electronegativity for first-year students: definition, history of the scales, periodic trends, electronegativity difference and bond types, dipoles, applications and common misconceptions. Each slide sits on a different soft blue-grey palette colour with black panels, and slides change with a sweep of coloured bars. It features a rotating 3D electron cloud, a 3D periodic table landscape, an electrostatic potential map with a bond-type slider, animated charts, flip cards, speaker notes, an overview grid and a timer.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light;--k:#050608;--c1:#596070;--c2:#757F99;--c3:#94A9BE;--c4:#B2CDDF;--c5:#C9D9E6;--c6:#EAF1F1;--s:1;--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--sans:Inter,system-ui,sans-serif;--ease:cubic-bezier(.7,0,.15,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--k);color:var(--k);font:16px/1.5 var(--sans);overflow:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.04}
+p{margin:0}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes slideIn{from{transform:translateX(105%)}to{transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes wp{0%{transform:translateX(110%)}38%,62%{transform:translateX(0)}100%{transform:translateX(-110%)}}
+@keyframes wpb{0%{transform:translateX(-110%)}38%,62%{transform:translateX(0)}100%{transform:translateX(110%)}}
+@media (prefers-reduced-motion:reduce){html:not(.motion) *,html:not(.motion) *::before,html:not(.motion) *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#deck{position:fixed;left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);top:env(safe-area-inset-top,0px);bottom:var(--nh,48px);outline:none;touch-action:pan-y}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sl{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:var(--bg);color:var(--sub)}
+.sl.on{visibility:visible}
+.T-pale{--bg:#EAF1F1;--ink:#050608;--sub:#262b34;--mute:#596070;--ln:rgba(5,6,8,.14);--card:rgba(255,255,255,.6);--cardln:rgba(89,96,112,.18);--acc:#757F99;--deco:rgba(89,96,112,.13)}
+.T-mist{--bg:#C9D9E6;--ink:#050608;--sub:#20242c;--mute:#4a5160;--ln:rgba(5,6,8,.16);--card:rgba(255,255,255,.45);--cardln:rgba(89,96,112,.2);--acc:#596070;--deco:rgba(89,96,112,.16)}
+.T-sky{--bg:#B2CDDF;--ink:#050608;--sub:#1d2128;--mute:#434a58;--ln:rgba(5,6,8,.16);--card:rgba(255,255,255,.42);--cardln:rgba(89,96,112,.2);--acc:#596070;--deco:rgba(89,96,112,.18)}
+.T-blue{--bg:#94A9BE;--ink:#050608;--sub:#171a20;--mute:#363c48;--ln:rgba(5,6,8,.18);--card:rgba(255,255,255,.3);--cardln:rgba(5,6,8,.1);--acc:#EAF1F1;--deco:rgba(234,241,241,.22)}
+.T-cart{--bg:#757F99;--ink:#050608;--sub:#101318;--mute:#262b34;--ln:rgba(5,6,8,.2);--card:rgba(234,241,241,.16);--cardln:rgba(234,241,241,.2);--acc:#EAF1F1;--deco:rgba(234,241,241,.16)}
+.T-slate{--bg:#596070;--ink:#EAF1F1;--sub:#e1e9ef;--mute:#C9D9E6;--ln:rgba(234,241,241,.2);--card:rgba(234,241,241,.09);--cardln:rgba(234,241,241,.16);--acc:#B2CDDF;--deco:rgba(234,241,241,.1)}
+.dk{--ink:#EAF1F1;--sub:#C9D9E6;--mute:#94A9BE;--ln:#252a35;--card:rgba(234,241,241,.05);--cardln:rgba(178,205,223,.12);color:var(--sub)}
+.sl::before{content:"";position:absolute;right:-260px;bottom:-300px;width:900px;height:900px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 46px,var(--deco) 47px 48px);pointer-events:none}
+.st{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;transform:scale(var(--s));transform-origin:50% 50%;padding:62px 96px 0}
+.js .sl.on .a{animation:up 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 95ms + 250ms)}
+.js .sl.on .f{animation:fade 1.4s ease both;animation-delay:calc(var(--d,0) * 95ms + 200ms)}
+.dr{stroke-dasharray:1;stroke-dashoffset:0}
+.sl.on .dr{animation:draw 1.8s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--d,0) * 95ms + 500ms)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;margin-bottom:36px}
+.kick{display:flex;align-items:center;gap:12px;font-size:19px;color:var(--mute);margin-bottom:14px;font-weight:600}
+.kick::before{content:"";width:34px;height:12px;border-radius:6px;background:var(--k)}
+.T-slate .kick::before,.dk .kick::before{background:var(--c6)}
+h2{font-size:68px;letter-spacing:-.6px;max-width:1080px;color:var(--ink)}
+h2 i{font-weight:400;color:var(--acc)}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:600 16px var(--sans);color:var(--k)}
+.ft{position:absolute;left:96px;right:96px;bottom:26px;display:flex;justify-content:space-between;font-size:14px;color:var(--mute);font-weight:500}
+.lead{font-size:25px;line-height:1.5;color:var(--sub)}
+.pn{position:relative;border-radius:26px;background:var(--card);border:1px solid var(--cardln)}
+.pn.dk{background:linear-gradient(165deg,#14171e,#050608 70%);border:0;box-shadow:0 40px 80px -40px rgba(5,6,8,.55)}
+.pn h3{font-size:30px;margin-bottom:8px;color:var(--ink)}
+.pn p{font-size:19px;color:var(--sub);line-height:1.5}
+.cap{font-size:16px;color:var(--mute)}
+</style>
+
+<main id="deck" tabindex="0" aria-label="Electronegativity seminar">
+
+<!-- ============ 1 TITLE ============ -->
+<style>
+.s1 .bars{position:absolute;right:0;top:70px;width:760px;display:grid;gap:20px;justify-items:end}
+.s1 .bars i{display:block;height:98px;border-radius:49px 0 0 49px}
+.sl.on.s1 .bars i{animation:slideIn 1.2s var(--ease) both;animation-delay:calc(var(--d) * 90ms + 150ms)}
+.s1 .port{position:absolute;left:960px;top:150px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#1a1e27,#050608 70%);overflow:hidden;box-shadow:0 60px 120px -30px rgba(5,6,8,.55),0 0 0 14px rgba(234,241,241,.55)}
+.s1 .port canvas{position:absolute;left:0;top:0}
+.s1 .orbs{position:absolute;left:890px;top:80px;width:700px;height:700px;pointer-events:none}
+.s1 .l{position:relative;width:900px;padding-top:66px}
+.s1 h1{font-size:104px;font-weight:400;letter-spacing:-2px;margin:40px 0 34px;line-height:1;color:var(--k);white-space:nowrap}
+.s1 .sub{font-family:var(--serif);font-style:italic;font-size:33px;line-height:1.3;color:var(--c1);max-width:760px}
+.s1 .sup{display:inline-block;margin-top:34px;padding:18px 28px;border-radius:22px;background:var(--k);color:var(--c3);font-size:16px}
+.s1 .sup b{display:block;font-family:var(--serif);font-weight:500;font-size:34px;color:var(--c6);margin-top:2px}
+.s1 #cv1b{position:absolute;left:0;top:0;pointer-events:none}
+@keyframes chIn{from{opacity:0;transform:translateY(80px) rotate(12deg)}to{opacity:1;transform:none}}
+.s1 h1 .ch{display:inline-block;transform-origin:left bottom}
+.js .sl.on.s1 h1 .ch{animation:chIn 1s cubic-bezier(.2,.85,.2,1) both;animation-delay:calc(var(--i) * 45ms + 350ms)}
+.s1 .by{margin-top:40px}
+.s1 .by small{display:block;font-size:15px;font-weight:600;color:var(--c1);margin-bottom:12px}
+.s1 .nm{display:flex;gap:12px;flex-wrap:wrap;max-width:780px}
+.s1 .nm span{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;padding:7px 20px 7px 7px;border-radius:40px;background:#fff;box-shadow:0 10px 24px -14px rgba(5,6,8,.4)}
+.s1 .nm i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);font-style:normal;color:#050608}
+.s1 .tw{position:absolute}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) * -1))}}
+.s1 .tile{width:96px;height:106px;border-radius:16px;background:#fff;box-shadow:0 22px 40px -18px rgba(5,6,8,.5);padding:9px 12px;display:flex;flex-direction:column;color:#050608;animation:bob 5s ease-in-out infinite;animation-delay:var(--bd)}
+.s1 .tile small{font:600 12px/1 var(--sans);color:#596070}
+.s1 .tile b{font:500 42px/.9 var(--serif);margin:8px 0 auto}
+.s1 .tile em{font:600 14px/1 var(--sans);font-style:normal}
+.s1 .tile.big{width:118px;height:128px;background:#050608;color:#EAF1F1}
+.s1 .tile.big b{font-size:54px}.s1 .tile.big small{color:#94A9BE}
+</style>
+<section class="sl s1 T-pale" data-t="Title" data-n="Welcome. We are Soma Hawre, Sanarya Rebwar and Lava AbdulAziz. Our seminar today is about electronegativity, supervised by Dr. Bayan Faiq. The picture shows an HF molecule: the dots are the shared electrons, and most of them are near the fluorine atom.">
+<div class="st">
+  <div class="bars" aria-hidden="true"><i style="width:620px;background:#596070;--d:0"></i><i style="width:700px;background:#757F99;--d:1"></i><i style="width:560px;background:#94A9BE;--d:2"></i><i style="width:680px;background:#B2CDDF;--d:3"></i><i style="width:600px;background:#C9D9E6;--d:4"></i><i style="width:720px;background:#050608;--d:5"></i></div>
+  <canvas id="cv1b"></canvas>
+  <div class="port f" style="--d:4"><canvas id="cv1"></canvas></div>
+  <svg class="orbs f" style="--d:6" viewBox="0 0 700 700" aria-hidden="true">
+    <path id="o1" d="M20,350 a330,105 0 1,0 660,0 a330,105 0 1,0 -660,0" fill="none" stroke="#596070" stroke-width="1.5" stroke-dasharray="2 9" transform="rotate(-22 350 350)"/>
+    <path id="o2" d="M40,350 a310,90 0 1,0 620,0 a310,90 0 1,0 -620,0" fill="none" stroke="#757F99" stroke-width="1.2" stroke-opacity=".7" transform="rotate(28 350 350)"/>
+    <g transform="rotate(-22 350 350)"><circle r="9" fill="#050608" stroke="#EAF1F1" stroke-width="2"><animateMotion dur="9s" repeatCount="indefinite" path="M20,350 a330,105 0 1,0 660,0 a330,105 0 1,0 -660,0"/></circle></g>
+    <g transform="rotate(28 350 350)"><circle r="7" fill="#596070"><animateMotion dur="12s" begin="-4s" repeatCount="indefinite" path="M40,350 a310,90 0 1,0 620,0 a310,90 0 1,0 -620,0"/></circle></g>
+  </svg>
+  <div class="tw a" style="left:1452px;top:92px;--d:8"><div class="tile" style="--r:-4deg;--bd:0s"><small>8</small><b>O</b><em>3.44</em></div></div>
+  <div class="tw a" style="left:1436px;top:762px;--d:9"><div class="tile big" style="--r:3deg;--bd:-1.6s"><small>9</small><b>F</b><em>3.98</em></div></div>
+  <div class="tw a" style="left:880px;top:690px;--d:10"><div class="tile" style="--r:5deg;--bd:-3.1s"><small>17</small><b>Cl</b><em>3.16</em></div></div>
+  <div class="l">
+    <p class="kick a">Basic Inorganic Chemistry · Seminar</p>
+    <h1 aria-label="Electronegativity">Electronegativity</h1>
+    <p class="sub a" style="--d:6">How atoms attract the electrons in a chemical bond</p>
+    <div class="by a" style="--d:8"><small>Prepared by</small><div class="nm"><span><i style="background:#B2CDDF">SH</i>Soma Hawre</span><span><i style="background:#94A9BE">SR</i>Sanarya Rebwar</span><span><i style="background:#C9D9E6">LA</i>Lava AbdulAziz</span></div></div>
+    <p class="sup a" style="--d:10">Supervised by<b>Dr. Bayan Faiq</b></p>
+  </div>
+</div>
+</section>
+
+<!-- ============ 2 INTRODUCTION ============ -->
+<style>
+.s2 .g{display:grid;grid-template-columns:700px 1fr;gap:56px}
+.s2 .rows{display:grid;gap:26px;margin-top:40px}
+.s2 .row{display:grid;grid-template-columns:58px 1fr;gap:22px}
+.s2 .n{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--k)}
+.s2 .row h3{font-size:28px;margin-bottom:6px;color:var(--ink)}
+.s2 .row p{font-size:19px}
+.s2 .fig{height:560px;overflow:hidden}
+.s2 #cv2{position:absolute;left:0;top:0}
+.s2 .road{position:absolute;left:96px;right:96px;bottom:70px;display:flex;gap:10px}
+.s2 .road span{flex:1;padding:14px 18px;border-radius:30px;font-size:16.5px;font-weight:600;text-align:center;color:var(--k)}
+</style>
+<section class="sl s2 T-pale" data-t="Introduction" data-n="Ask the class: when two atoms share electrons, which atom gets more? Explain the figure: it shows the bonding electrons in H–Cl. The dashed line is the middle of the bond and the solid line is the centre of the electron density, which is closer to Cl. Then read the outline of the seminar.">
+<div class="st">
+  <div class="hd">
+    <div><p class="kick a">Introduction</p><h2 class="a" style="--d:1">Why do we study <i>electronegativity?</i></h2></div>
+  </div>
+  <div class="g">
+    <div>
+      <p class="lead a" style="--d:2">When two atoms bond, they share electrons. In most bonds this sharing is not equal, because one atom attracts the bonding electrons more than the other. This attraction is called <b style="color:var(--ink);font-weight:700">electronegativity</b>.</p>
+      <div class="rows">
+        <div class="row a" style="--d:3"><span class="n"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="9" cy="15" r="6.5" fill="none" stroke="#B2CDDF" stroke-width="1.6"/><circle cx="21" cy="15" r="6.5" fill="none" stroke="#B2CDDF" stroke-width="1.6"/><circle cx="15" cy="12" r="1.8" fill="#EAF1F1"/><circle cx="15" cy="18" r="1.8" fill="#EAF1F1"/></svg></span><div><h3>Shared electron pair</h3><p>A covalent bond is a pair of electrons attracted by two nuclei at the same time.</p></div></div>
+        <div class="row a" style="--d:4"><span class="n"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M4 15h20" stroke="#B2CDDF" stroke-width="1.6"/><path d="M18 9l7 6-7 6" fill="none" stroke="#EAF1F1" stroke-width="1.6"/></svg></span><div><h3>Unequal sharing</h3><p>The more electronegative atom pulls the pair closer and gets a partial negative charge (δ−).</p></div></div>
+        <div class="row a" style="--d:5"><span class="n"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="#B2CDDF" stroke-width="1.6"/></svg></span><div><h3>Why it is important</h3><p>It explains bond polarity, solubility, acid strength and the type of bond formed.</p></div></div>
+      </div>
+    </div>
+    <div class="pn dk fig a" style="--d:3"><canvas id="cv2"></canvas></div>
+  </div>
+  <div class="road a" style="--d:7"><span style="background:#596070;color:#EAF1F1">Definition &amp; history</span><span style="background:#757F99">Periodic trends</span><span style="background:#94A9BE">Bond types</span><span style="background:#B2CDDF">Applications</span><span style="background:#C9D9E6">Misconceptions</span></div>
+  <div class="ft"><span>Electronegativity · Introduction</span><span>2 / 11</span></div>
+</div>
+</section>
+
+<!-- ============ 3 DEFINITION ============ -->
+<style>
+.s3 .g{display:grid;grid-template-columns:1fr 620px;gap:44px}
+.s3 blockquote{margin:0 0 16px;padding:24px 36px 22px;border-radius:26px;background:#EAF1F1;color:var(--k);position:relative}
+.s3 blockquote::before{content:"“";position:absolute;right:28px;top:-30px;font:400 180px/1 var(--serif);color:#94A9BE}
+.s3 blockquote p{font:400 33px/1.2 var(--serif);max-width:600px}
+.s3 cite{display:block;margin-top:14px;font:500 16px var(--sans);font-style:normal;color:#596070}
+.s3 .fx{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.s3 .fx .pn{padding:16px 22px}
+.s3 .fx h3{font-size:24px;margin-bottom:4px}
+.s3 .fx p{font-size:16.5px;line-height:1.45}
+.s3 .atom{height:470px;overflow:hidden}
+.s3 .orb{transform-origin:200px 230px;animation:spin 14s linear infinite}
+.s3 .orb2{transform-origin:200px 230px;animation:spin 22s linear infinite reverse}
+.s3 .fl{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+.s3 .sc{position:absolute;left:96px;right:96px;bottom:56px}
+.s3 .bar{position:relative;height:14px;border-radius:8px;box-shadow:0 0 0 3px rgba(5,6,8,.25)}
+.s3 .mk{position:absolute;bottom:22px;transform:translateX(-50%);text-align:center;font-size:15px;color:var(--sub);white-space:nowrap}
+.s3 .mk b{display:block;font:500 22px var(--serif);color:var(--ink)}
+.s3 .mk::after{content:"";display:block;width:1px;height:14px;margin:4px auto 0;background:var(--ink)}
+.s3 .ends{display:flex;justify-content:space-between;margin-top:10px;font-size:15px;color:var(--mute)}
+</style>
+<section class="sl s3 T-slate" data-t="Definition" data-n="Read Pauling's definition. Explain the four points: symbol χ, no units, it is for an atom in a molecule, and it depends on Zeff and r. In the figure, the nucleus attracts the bonding pair; inner electrons shield it. The scale at the bottom goes from Cs (0.79) to F (3.98).">
+<div class="st">
+  <div class="hd">
+    <div><p class="kick a">Definition</p><h2 class="a" style="--d:1">Definition of <i>electronegativity</i></h2></div>
+  </div>
+  <div class="g">
+    <div>
+      <blockquote class="a" style="--d:2"><p>The power of an atom in a molecule to attract electrons to itself.</p><cite>L. Pauling, The Nature of the Chemical Bond (this definition is also used by IUPAC)</cite></blockquote>
+      <div class="fx">
+        <div class="pn a" style="--d:3"><h3>Symbol: χ</h3><p>Greek letter chi. On the Pauling scale it goes from about 0.7 to 3.98.</p></div>
+        <div class="pn a" style="--d:4"><h3>No units</h3><p>It is a relative value, so it has no units.</p></div>
+        <div class="pn a" style="--d:5"><h3>Atom in a molecule</h3><p>It is for an atom inside a bond, so it is calculated, not measured directly.</p></div>
+        <div class="pn a" style="--d:6"><h3>It depends on</h3><p>Effective nuclear charge (Z<sub>eff</sub>) and atomic radius (r).</p></div>
+      </div>
+    </div>
+    <div class="pn dk atom a" style="--d:3">
+    <svg viewBox="0 0 620 470" width="620" height="470" aria-label="Atom model: the nucleus pulls the bonding pair across distance r">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#B2CDDF" stop-opacity=".45"/><stop offset="1" stop-color="#B2CDDF" stop-opacity="0"/></radialGradient>
+        <radialGradient id="nuc" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#C9D9E6"/><stop offset="1" stop-color="#757F99"/></radialGradient>
+        <radialGradient id="nb" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C9D9E6"/><stop offset=".6" stop-color="#757F99"/><stop offset="1" stop-color="#3b4250"/></radialGradient>
+        <radialGradient id="pairg"><stop offset="0" stop-color="#EAF1F1" stop-opacity=".55"/><stop offset="1" stop-color="#94A9BE" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="230" r="200" fill="url(#glow)" opacity=".5"/>
+      <circle cx="200" cy="230" r="92" fill="none" stroke="#2c3240"/>
+      <circle cx="200" cy="230" r="168" fill="none" stroke="#3a4152"/>
+      <g class="orb2"><circle cx="292" cy="230" r="5" fill="#94A9BE"/><circle cx="108" cy="230" r="5" fill="#94A9BE"/></g>
+      <g class="orb"><circle cx="200" cy="62" r="5" fill="#B2CDDF"/><circle cx="32" cy="230" r="5" fill="#B2CDDF"/><circle cx="200" cy="398" r="5" fill="#B2CDDF"/></g>
+      <circle cx="545" cy="230" r="54" fill="url(#nb)"/>
+      <text x="545" y="240" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="30" fill="#050608">B</text>
+      <text x="545" y="306" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="#94A9BE">other atom</text>
+      <text x="200" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#94A9BE">inner electrons</text>
+      <text x="200" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#94A9BE">(shielding)</text>
+      <circle cx="398" cy="230" r="46" fill="url(#pairg)"/>
+      <circle cx="388" cy="230" r="7" fill="#EAF1F1"/><circle cx="408" cy="230" r="7" fill="#EAF1F1"/>
+      <text x="398" y="186" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" fill="#C9D9E6">bonding pair</text>
+      <path class="fl" d="M352 214 Q 300 175 252 205" fill="none" stroke="#EAF1F1" stroke-width="2"/>
+      <path class="fl" d="M352 246 Q 300 285 252 255" fill="none" stroke="#EAF1F1" stroke-width="2"/>
+      <circle cx="200" cy="230" r="46" fill="url(#nuc)"/>
+      <text x="200" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="24" fill="#050608">+</text>
+      <text x="200" y="254" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#050608">Z eff</text>
+      <line x1="200" y1="330" x2="398" y2="330" stroke="#94A9BE"/><line x1="200" y1="322" x2="200" y2="338" stroke="#94A9BE"/><line x1="398" y1="322" x2="398" y2="338" stroke="#94A9BE"/>
+      <text x="299" y="362" text-anchor="middle" font-family="Bodoni Moda,serif" font-style="italic" font-size="30" fill="#B2CDDF">r</text>
+      <text x="310" y="448" text-anchor="middle" font-family="Inter,sans-serif" font-size="18" fill="#94A9BE">Larger Z<tspan baseline-shift="sub" font-size="12">eff</tspan> and smaller r → stronger attraction</text>
+    </svg>
+    </div>
+  </div>
+  <div class="sc a" style="--d:7"><div class="bar" id="enbar"></div><div class="ends"><span>Low values: metals</span><span>Pauling scale</span><span>High values: non-metals</span></div></div>
+  <div class="ft"><span>Electronegativity · Definition</span><span>3 / 11</span></div>
+</div>
+</section>
+
+<!-- ============ 4 HISTORY ============ -->
+<style>
+.s4 .tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.s4 .tl::before{content:"";position:absolute;left:0;right:0;top:30px;height:2px;background:rgba(5,6,8,.12)}
+.s4 .ln{position:absolute;left:0;right:0;top:30px;height:2px;background:var(--k);transform-origin:left}
+.sl.on.s4 .ln{animation:grow 2.2s var(--ease) both .3s}
+.s4 .yr{display:inline-block;position:relative;font:500 26px var(--serif);background:var(--k);color:var(--c6);padding:6px 20px;border-radius:30px;margin-bottom:16px}
+.s4 .ev:nth-child(3) .yr{background:#596070}
+.s4 .ev h3{font-size:25px;margin-bottom:6px;color:var(--ink)}
+.s4 .ev p{font-size:17px;line-height:1.45}
+.s4 .low{display:grid;grid-template-columns:560px 1fr;gap:30px;margin-top:38px}
+.s4 .fm{display:grid;gap:14px}
+.s4 .fm .pn{padding:16px 24px;display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center}
+.s4 .fm h3{font-size:22px;margin:0}
+.s4 .fm .eq{font:500 22px var(--serif);color:var(--ink)}
+.s4 .fm small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.s4 .ch{padding:22px 28px}
+.s4 .ch h3{font-size:25px;margin-bottom:2px}
+.s4 .lg{display:flex;gap:22px;font-size:15px;color:var(--mute);margin:6px 0 10px}
+.s4 .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.s4 .bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;height:190px;align-items:end;border-bottom:1px solid #2c3240}
+.s4 .grp{display:flex;gap:4px;align-items:end;height:100%}
+.s4 .grp i{flex:1;border-radius:4px 4px 0 0;transform-origin:bottom;position:relative}
+.s4 .grp i::after{content:attr(data-v);position:absolute;left:50%;top:-19px;transform:translateX(-50%);font:600 11.5px var(--sans);color:#94A9BE;white-space:nowrap}
+.sl.on.s4 .grp i{animation:growY 1.2s cubic-bezier(.3,.8,.2,1) both;animation-delay:calc(var(--d) * 70ms + 800ms)}
+.s4 .xl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;text-align:center;font:500 22px var(--serif);margin-top:8px;color:var(--ink)}
+</style>
+<section class="sl s4 T-mist" data-t="History" data-n="Go through the timeline from 1811 to 1989. Explain that Pauling made the first scale in 1932 using bond energies. Then show the three equations. The chart shows that the three scales give different numbers but the same order: F is highest and H is lowest.">
+<div class="st">
+  <div class="hd">
+    <div><p class="kick a">History</p><h2 class="a" style="--d:1">History of <i>electronegativity scales</i></h2></div>
+  </div>
+  <div class="tl">
+    <div class="ln"></div>
+    <div class="ev a" style="--d:2"><span class="yr">1811</span><h3>J. J. Berzelius</h3><p>Classified elements as electropositive or electronegative in his electrochemical theory.</p></div>
+    <div class="ev a" style="--d:3"><span class="yr">1932</span><h3>Linus Pauling</h3><p>Made the first numerical scale from bond energies. He gave fluorine 4.0 (today 3.98).</p></div>
+    <div class="ev a" style="--d:4"><span class="yr">1934</span><h3>Robert Mulliken</h3><p>Used the ionization energy and electron affinity of the atom.</p></div>
+    <div class="ev a" style="--d:5"><span class="yr">1958</span><h3>Allred &amp; Rochow</h3><p>Used the electrostatic force between the nucleus and the valence electrons.</p></div>
+    <div class="ev a" style="--d:6"><span class="yr">1989</span><h3>Leland Allen</h3><p>Used the average energy of the valence electrons from spectroscopy.</p></div>
+  </div>
+  <div class="low">
+    <div class="fm">
+      <div class="pn a" style="--d:7"><h3>Pauling</h3><div><div class="eq">χ<sub>A</sub> − χ<sub>B</sub> = 0.102 √Δ</div><small>Δ = E(A–B) − ½[E(A–A)+E(B–B)], kJ mol⁻¹</small></div></div>
+      <div class="pn a" style="--d:8"><h3>Mulliken</h3><div><div class="eq">χ = ½ (IE + EA)</div><small>IE = ionization energy, EA = electron affinity</small></div></div>
+      <div class="pn a" style="--d:9"><h3>Allred–Rochow</h3><div><div class="eq">χ = 0.359 Z<sub>eff</sub>/r² + 0.744</div><small>r = covalent radius in Å</small></div></div>
+    </div>
+    <div class="pn dk ch a" style="--d:8">
+      <h3>Comparison of three scales</h3>
+      <div class="lg"><span><i style="background:#EAF1F1"></i>Pauling</span><span><i style="background:#94A9BE"></i>Allred–Rochow</span><span><i style="background:#596070"></i>Allen</span></div>
+      <div class="bars" id="sc4"></div>
+      <div class="xl" id="sx4"></div>
+    </div>
+  </div>
+  <div class="ft"><span>Electronegativity · History</span><span>4 / 11</span></div>
+</div>
+</section>
+
+<!-- ============ 5 PERIODIC TRENDS ============ -->
+<style>
+.s5 .board{position:absolute;left:96px;right:96px;top:186px;height:590px;overflow:hidden}
+.s5 .wrap{position:absolute;left:110px;top:72px;width:1256px;height:484px}
+.s5 .pt{position:absolute;inset:0;transition:opacity .6s}
+.s5 .el{position:absolute;width:64px;height:64px;border-radius:11px;border:0;padding:4px 0 0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:transform .25s,box-shadow .25s}
+.s5 .el b{font:500 23px var(--serif)}
+.s5 .el small{font-size:12px;margin-top:5px;font-weight:600}
+.s5 .el:hover,.s5 .el:focus-visible,.s5 .el.sel{transform:scale(1.16);box-shadow:0 0 0 3px #050608,0 0 0 5px #EAF1F1,0 14px 30px #000;z-index:2;outline:none}
+@keyframes pf{0%,100%{box-shadow:0 0 0 0 rgba(234,241,241,.6)}50%{box-shadow:0 0 0 10px rgba(234,241,241,0)}}
+.js .sl.on.s5 .el[data-pk]:not(.sel){animation:pop .6s cubic-bezier(.2,.8,.3,1.25) both,pf 2.2s ease-in-out 1.5s infinite}
+.js .sl.on.s5 .el{animation:pop .6s cubic-bezier(.2,.8,.3,1.25) both;animation-delay:calc(var(--d) * 24ms + 400ms)}
+.s5 .info{position:absolute;left:140px;top:0;width:694px;height:204px;display:grid;grid-template-columns:168px 1fr;gap:28px;align-items:center;padding:16px 26px 16px 18px;transition:opacity .6s}
+.s5 .big{width:168px;height:168px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .4s,color .4s}
+.s5 .big b{font:500 82px/1 var(--serif)}
+.s5 .big span{font-size:15px;font-weight:700;margin-top:22px;line-height:1}
+.s5 #inm{font:500 40px var(--serif);margin-bottom:4px;color:var(--ink)}
+.s5 #ival{font-size:22px!important;color:#B2CDDF!important;font-weight:500}
+.s5 #inote{font-size:17px!important;color:var(--mute)!important;margin-top:8px}
+.s5 #cv5{position:absolute;left:0;top:0;opacity:0;pointer-events:none;transition:opacity .6s;cursor:grab}
+.s5 .v3 #cv5{opacity:1;pointer-events:auto}
+.s5 .v3 .pt,.s5 .v3 .info,.s5 .v3 .ax{visibility:hidden}
+.s5 .ax{position:absolute;color:#B2CDDF;font-size:16px;display:flex;align-items:center;gap:12px;font-weight:500}
+.s5 .ax.h{left:110px;top:28px;width:820px}
+.s5 .ax.h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#596070,#EAF1F1)}
+.s5 .ax.v{left:18px;top:72px;height:484px;flex-direction:column;width:76px;text-align:center}
+.s5 .ax.v::after{content:"";flex:1;width:1px;background:linear-gradient(#EAF1F1,#596070)}
+.s5 .tg{position:absolute;right:22px;top:18px;display:flex;padding:4px;border-radius:30px;background:#14171e;border:1px solid #252a35;z-index:3}
+.s5 .tg button{font:600 15px var(--sans);color:#94A9BE;background:none;border:0;border-radius:26px;padding:10px 20px;cursor:pointer;min-height:44px}
+.s5 .tg button.on{background:#EAF1F1;color:#050608}
+.s5 .tg button:focus-visible{outline:2px solid #B2CDDF}
+.s5 .lg{position:absolute;left:96px;right:96px;bottom:58px;display:grid;grid-template-columns:420px 1fr;gap:44px;align-items:center}
+.s5 .gb{height:12px;border-radius:8px;box-shadow:0 0 0 3px rgba(5,6,8,.2)}
+.s5 .gl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:6px;font-weight:500}
+.s5 .lg p{font-size:16.5px;color:var(--sub)}
+</style>
+<section class="sl s5 T-blue" data-t="Periodic trends" data-n="Explain the two arrows: χ increases across a period and decreases down a group, so the highest values are at the top right. Click F, Cs and a noble gas. Then switch to the 3D view, where the height of each column is χ.">
+<div class="st">
+  <div class="hd">
+    <div><p class="kick a">Periodic trends</p><h2 class="a" style="--d:1">Periodic <i>trends</i></h2></div>
+  </div>
+  <div class="pn dk board a" style="--d:2">
+    <div class="tg" role="group" aria-label="View"><button id="v2d" class="on">Table</button><button id="v3d">3D landscape</button></div>
+    <div class="ax h">Increases across a period →</div>
+    <div class="ax v">Decreases down a group ↓</div>
+    <canvas id="cv5"></canvas>
+    <div class="wrap" id="w5">
+      <div class="pt" id="pt"></div>
+      <div class="pn info" id="info5" aria-live="polite">
+        <div class="big" id="ibig"><b id="isym">F</b><span id="iz">9</span></div>
+        <div><p id="inm">Fluorine</p><p id="ival">χ = 3.98</p><p id="inote">The most electronegative element.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="lg a" style="--d:4">
+    <div><div class="gb" id="gb"></div><div class="gl"><span>0.7</span><span>Pauling electronegativity</span><span>3.98</span></div></div>
+    <p id="hint5">Click any element to see its value. He, Ne and Ar have no value because they do not form stable compounds.</p>
+  </div>
+  <div class="ft"><span>Electronegativity · Periodic trends</span><span>5 / 11</span></div>
+</div>
+</section>
+
+<!-- ============ 6 WHY ============ -->
+<style>
+.s6 .two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.s6 .pn{padding:26px 30px 22px}
+.s6 .pn h3{font-size:31px;margin-bottom:2px}
+.s6 .lg{display:flex;gap:22px;font-size:15px;color:var(--mute);margin:6px 0 0}
+.s6 .lg i{display:inline-block;width:14px;height:3px;margin-right:8px;vertical-align:4px}
+.s6 .lg i.b{height:12px;border-radius:3px;vertical-align:-1px}
+.s6 svg{display:block}
+.s6 .why{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:16.5px;color:var(--sub)}
+.s6 .why span{padding:6px 14px;border-radius:20px;background:rgba(234,241,241,.06);border:1px solid var(--ln)}
+.s6 .why i{font-style:normal;color:#596070}
+.s6 .bx{transform-origin:bottom;transform-box:fill-box}
+.sl.on.s6 .bx{animation:growY 1s cubic-bezier(.3,.8,.2,1) both;animation-delay:calc(var(--d) * 80ms + 600ms)}
+.s6 .note{position:absolute;left:96px;right:96px;bottom:58px;font-size:16.5px;color:var(--sub)}
+.s6 .note b{color:var(--ink);font-weight:700}
+</style>
+<section class="sl s6 T-sky" data-t="Why the trends happen" data-n="Across period 2, one proton is added each time but the electrons stay in the same shell, so Zeff increases from 1.30 to 5.20 (Slater's rules) and the atom gets smaller, so χ increases. Down group 17, a new shell is added each time (see the rings around each atom), Zeff stays nearly the same and the radius increases, so χ decreases.">
+<div class="st">
+  <div class="hd">
+    <div><p class="kick a">Periodic trends</p><h2 class="a" style="--d:1">Reasons for <i>the trends</i></h2></div>
+  </div>
+  <div class="two">
+    <div class="pn dk a" style="--d:2">
+      <h3>Across period 2</h3>
+      <div class="lg"><span><i style="background:#EAF1F1"></i>χ (Pauling)</span><span><i class="b" style="background:#596070"></i>Z<sub>eff</sub> (Slater)</span><span><i class="b" style="background:none;border:1px solid #94A9BE;border-radius:50%;width:12px"></i>radius (rings = shells)</span></div>
+      <svg id="ch1" width="640" height="420" aria-label="Across period 2: electronegativity and effective nuclear charge rise while radius shrinks"></svg>
+      <div class="why"><span>+1 proton</span><i>→</i><span>same shell</span><i>→</i><span>Z<sub>eff</sub> ↑ · radius ↓</span><i>→</i><span>χ ↑</span></div>
+    </div>
+    <div class="pn dk a" style="--d:3">
+      <h3>Down group 17</h3>
+      <div class="lg"><span><i style="background:#EAF1F1"></i>χ (Pauling)</span><span><i class="b" style="background:#596070"></i>Z<sub>eff</sub> (Slater)</span><span><i class="b" style="background:none;border:1px solid #94A9BE;border-radius:50%;width:12px"></i>radius (rings = shells)</span></div>
+      <svg id="ch2" width="640" height="420" aria-label="Down group 17: effective nuclear charge nearly constant, radius grows, electronegativity falls"></svg>
+      <div class="why"><span>+1 shell</span><i>→</i><span>Z<sub>eff</sub> ≈ constant</span><i>→</i><span>radius ↑</span><i>→</i><span>χ ↓</span></div>
+    </div>
+  </div>
+  <p class="note a" style="--d:4">Covalent radii in pm (Cordero 2008). <b>Note:</b> transition metals change only slightly (about 1.2–2.5), and Be (1.57) and Al (1.61) have similar values (diagonal relationship).</p>
+  <div class="ft"><span>Electronegativity · Periodic trends</span><span>6 / 11</span></div>
+</div>
+</section>
+
+<!-- ============ 7 ΔEN EXPLORER ============ -->
+<style>
+.s7 .g{display:grid;grid-template-columns:920px 1fr;gap:40px}
+.s7 .fig{height:440px;overflow:hidden}
+.s7 #cv7{position:absolute;left:0;top:0}
+.s7 .esl{position:absolute;left:22px;bottom:16px;display:flex;align-items:center;gap:10px;font-size:14px;color:#94A9BE}
+.s7 .esl i{width:120px;height:8px;border-radius:5px;background:linear-gradient(90deg,#2a303c,#596070,#94A9BE,#EAF1F1)}
+.s7 .dv{font:400 104px/1 var(--serif);color:var(--ink)}
+.s7 .dv small{font:600 22px var(--sans);color:var(--mute);margin-left:10px;vertical-align:14px}
+.s7 #btype{display:inline-block;font:500 32px/1.2 var(--serif);color:#EAF1F1;background:var(--k);padding:8px 24px 10px;border-radius:40px;margin:40px 0 14px}
+.s7 #bdesc{font-size:18.5px;color:var(--sub);min-height:84px}
+.s7 .ion{margin-top:18px;font-size:16px;color:var(--mute);font-weight:500}
+.s7 .ion b{color:var(--ink);font-size:20px}
+.s7 .ib{height:10px;border-radius:5px;background:rgba(5,6,8,.1);margin-top:8px;overflow:hidden}
+.s7 #ifill{height:100%;width:0;background:linear-gradient(90deg,#757F99,#050608);transition:width .5s}
+.s7 .eq{font:400 19px var(--serif);color:var(--mute);margin-top:12px}
+.s7 .zone{position:relative;margin-top:28px}
+.s7 .zb{display:flex;height:42px;border-radius:21px;overflow:hidden;font-size:16px}
+.s7 .zb div{display:flex;align-items:center;justify-content:center;color:var(--k);font-weight:600;white-space:nowrap;overflow:hidden}
+.s7 #mark{position:absolute;top:-8px;width:4px;height:58px;margin-left:-2px;background:var(--k);border-radius:2px;box-shadow:0 0 0 3px var(--bg);transition:left .5s var(--ease)}
+.s7 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:12px 0 0;background:transparent;cursor:pointer}
+.s7 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#B2CDDF,#596070 50%,#050608)}
+.s7 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#B2CDDF,#596070 50%,#050608)}
+.s7 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#050608;border:5px solid #EAF1F1;box-shadow:0 0 0 1px #050608}
+.s7 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#050608;border:5px solid #EAF1F1}
+.s7 input[type=range]:focus-visible{outline:2px solid var(--k);outline-offset:4px}
+.s7 .tk7{position:relative;height:20px;margin:-6px 0 8px;font:600 13px var(--sans);color:var(--mute)}
+.s7 .tk7 span{position:absolute;transform:translateX(-50%)}
+.s7 .ps{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.s7 .ps span{font-size:15px;color:var(--mute);margin-right:4px;font-weight:600}
+.s7 .ps button{font:600 16px var(--sans);color:var(--k);background:#fff;border:1px solid var(--cardln);border-radius:24px;padding:10px 18px;cursor:pointer;min-height:44px;transition:background .25s,color .25s}
+.s7 .ps button:hover,.s7 .ps button:focus-visible,.s7 .ps button.sel{background:var(--k);color:#EAF1F1;outline:none}
+</style>
+<section class="sl s7 T-pale" data-t="ΔEN and bond types" data-n="The colours show the charge: light areas are rich in electrons (δ−) and dark areas are poor in electrons (δ+). Click H–H (non-polar), then H–Cl (polar covalent), then Na–Cl (ionic). Read the ionic character from Pauling's equation. H–F will be discussed again in the misconceptions slide.">
+<div class="st">
+  <div class="hd">
+    <div><p class="kick a">Electronegativity difference</p><h2 class="a" style="--d:1">ΔEN and <i>bond type</i></h2></div>
+  </div>
+  <div class="g">
+    <div class="pn dk fig a" style="--d:2"><canvas id="cv7"></canvas><div class="esl">electron-poor <i></i> electron-rich</div></div>
+    <div class="a" style="--d:3">
+      <div class="dv"><span id="dval">0.96</span><small>ΔEN</small></div>
+      <div id="btype">Polar covalent</div>
+      <p id="bdesc"></p>
+      <div class="ion">Ionic character ≈ <b id="ipct">21%</b><div class="ib"><div id="ifill"></div></div></div>
+      <p class="eq">% ionic ≈ 100 [1 − e<sup>−(ΔEN)²/4</sup>] · Pauling</p>
+    </div>
+  </div>
+  <div class="zone a" style="--d:4">
+    <div class="zb"><div style="width:12.12%;background:#C9D9E6">Nonpolar</div><div style="width:39.39%;background:#94A9BE">Polar covalent · 0.4 – 1.7</div><div style="width:48.49%;background:#596070;color:#EAF1F1">Ionic · above 1.7</div></div>
+    <div id="mark"></div>
+    <label for="den" style="position:absolute;left:-9999px">Electronegativity difference</label>
+    <input type="range" id="den" min="0" max="3.3" step="0.01" value="0.96">
+    <div class="tk7" aria-hidden="true"><span style="left:13px">0</span><span style="left:calc(13px + (100% - 26px) * .1212)">0.4</span><span style="left:calc(13px + (100% - 26px) * .5152)">1.7</span><span style="left:calc(100% - 13px)">3.3</span></div>
+    <div class="ps" id="ps"><span>Examples:</span></div>
+  </div>
+  <div class="ft"><span>Electronegativity · Bond types</span><span>7 / 11</span></div>
+</div>
+</section>
+
+<!-- ============ 8 DIPOLES ============ -->
+<style>
+.s8 .g{display:grid;grid-template-columns:700px 1fr;gap:32px}
+.s8 .hx{padding:28px 32px}
+.s8 .lg{display:flex;gap:22px;font-size:15px;color:var(--mute);margin:8px 0 22px}
+.s8 .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.s8 .hr{display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:center;margin-bottom:22px}
+.s8 .hr b{font:500 32px var(--serif);color:var(--ink);display:block}
+.s8 .hr svg{display:block;margin-top:4px}
+.s8 .bs{display:grid;gap:6px}
+.s8 .b{height:28px;border-radius:14px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-size:14.5px;font-weight:700;color:var(--k);transform-origin:left}
+.sl.on.s8 .b{animation:grow 1.2s cubic-bezier(.3,.8,.2,1) both;animation-delay:calc(var(--d) * 110ms + 600ms)}
+.s8 .ms{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.s8 .mol{padding:18px 20px 20px;text-align:center}
+.s8 .mol h3{font-size:30px;margin-top:2px}
+.s8 .mol .v{font-size:17px;color:#B2CDDF;margin-top:4px}
+.s8 .tk{margin-top:20px;padding:24px 30px;border-radius:26px;background:#EAF1F1;color:var(--k);font-size:19.5px;line-height:1.45}
+.s8 .tk b{display:block;font:600 27px var(--serif);margin-bottom:6px}
+</style>
+<section class="sl s8 T-cart" data-t="Dipoles and molecular polarity" data-n="The dipole moment is the measured result of bond polarity. From HF to HI, ΔEN decreases and the dipole moment decreases. H2O and CO2 both have polar bonds, but CO2 is linear so the dipoles cancel, while H2O is bent so they add up to 1.85 D.">
+<div class="st">
+  <div class="hd">
+    <div><p class="kick a">Bond types</p><h2 class="a" style="--d:1">Bond polarity and <i>dipole moment</i></h2></div>
+  </div>
+  <div class="g">
+    <div class="pn dk hx a" style="--d:2">
+      <h3>Hydrogen halides</h3>
+      <div class="lg"><span><i style="background:#94A9BE"></i>ΔEN</span><span><i style="background:#EAF1F1"></i>Dipole moment μ, debye</span></div>
+      <div id="hx"></div>
+      <p class="cap">From HF to HI, ΔEN decreases and the dipole moment also decreases.</p>
+    </div>
+    <div>
+      <div class="ms">
+        <div class="pn dk mol a" style="--d:3">
+          <svg viewBox="0 0 320 230" width="100%" aria-label="Water is bent; its bond dipoles add to a net dipole">
+            <defs>
+              <radialGradient id="neg"><stop offset="0" stop-color="#EAF1F1" stop-opacity=".55"/><stop offset="1" stop-color="#EAF1F1" stop-opacity="0"/></radialGradient>
+              <radialGradient id="pos"><stop offset="0" stop-color="#596070" stop-opacity=".7"/><stop offset="1" stop-color="#596070" stop-opacity="0"/></radialGradient>
+              <radialGradient id="sA" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#C9D9E6"/><stop offset="1" stop-color="#757F99"/></radialGradient>
+              <radialGradient id="sB" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C9D9E6"/><stop offset=".55" stop-color="#94A9BE"/><stop offset="1" stop-color="#596070"/></radialGradient>
+              <marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EAF1F1"/></marker>
+            </defs>
+            <circle cx="160" cy="88" r="95" fill="url(#neg)"/><circle cx="70" cy="172" r="60" fill="url(#pos)"/><circle cx="250" cy="172" r="60" fill="url(#pos)"/>
+            <line x1="160" y1="88" x2="70" y2="172" stroke="#757F99" stroke-width="7"/><line x1="160" y1="88" x2="250" y2="172" stroke="#757F99" stroke-width="7"/>
+            <circle cx="160" cy="88" r="44" fill="url(#sA)"/><circle cx="70" cy="172" r="27" fill="url(#sB)"/><circle cx="250" cy="172" r="27" fill="url(#sB)"/>
+            <text x="160" y="101" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="36" fill="#050608">O</text>
+            <text x="70" y="181" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="24" fill="#050608">H</text><text x="250" y="181" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="24" fill="#050608">H</text>
+            <path class="dr" pathLength="1" d="M34 134 L104 64" stroke="#EAF1F1" stroke-width="2.5" marker-end="url(#m3)" style="--d:4"/>
+            <path class="dr" pathLength="1" d="M286 134 L216 64" stroke="#EAF1F1" stroke-width="2.5" marker-end="url(#m3)" style="--d:4"/>
+            <path class="dr" pathLength="1" d="M160 226 L160 150" stroke="#B2CDDF" stroke-width="5" marker-end="url(#m3)" style="--d:7"/>
+          </svg>
+          <h3>H₂O (bent)</h3><p class="v">Dipoles add up, μ = 1.85 D, polar</p>
+        </div>
+        <div class="pn dk mol a" style="--d:4">
+          <svg viewBox="0 0 320 230" width="100%" aria-label="Carbon dioxide is linear; its bond dipoles cancel">
+            <circle cx="50" cy="120" r="70" fill="url(#neg)"/><circle cx="270" cy="120" r="70" fill="url(#neg)"/><circle cx="160" cy="120" r="56" fill="url(#pos)"/>
+            <line x1="50" y1="114" x2="270" y2="114" stroke="#757F99" stroke-width="4"/><line x1="50" y1="126" x2="270" y2="126" stroke="#757F99" stroke-width="4"/>
+            <circle cx="50" cy="120" r="40" fill="url(#sA)"/><circle cx="160" cy="120" r="34" fill="url(#sB)"/><circle cx="270" cy="120" r="40" fill="url(#sA)"/>
+            <text x="50" y="132" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="32" fill="#050608">O</text><text x="160" y="131" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="30" fill="#050608">C</text><text x="270" y="132" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="32" fill="#050608">O</text>
+            <path class="dr" pathLength="1" d="M146 52 L62 52" stroke="#EAF1F1" stroke-width="2.5" marker-end="url(#m3)" style="--d:5"/>
+            <path class="dr" pathLength="1" d="M174 52 L258 52" stroke="#EAF1F1" stroke-width="2.5" marker-end="url(#m3)" style="--d:5"/>
+            <text x="160" y="212" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" fill="#94A9BE">equal and opposite</text>
+          </svg>
+          <h3>CO₂ (linear)</h3><p class="v">Dipoles cancel, μ = 0, non-polar</p>
+        </div>
+      </div>
+      <p class="tk a" style="--d:6"><b>Polar bond ≠ polar molecule</b>ΔEN gives the polarity of each bond, but the shape of the molecule decides if the bond dipoles add up or cancel. (Arrows point to the δ− atom.)</p>
+    </div>
+  </div>
+  <div class="ft"><span>Electronegativity · Dipoles</span><span>8 / 11</span></div>
+</div>
+</section>
+
+<!-- ============ 9 APPLICATIONS ============ -->
+<style>
+.s9 .g{display:grid;grid-template-columns:660px 1fr;gap:30px;height:620px}
+.s9 .ac{padding:24px 32px;display:flex;flex-direction:column}
+.s9 .ac h3{font-size:30px}
+.s9 .ac>p{font-size:17px}
+.s9 .ar{margin:auto 0}
+.s9 .acid{display:block;margin:10px 0 0}
+.s9 .rw{display:grid;grid-template-columns:1fr 112px;gap:2px 18px;align-items:center;margin-bottom:6px}
+.s9 .rw p{font-size:17px!important}
+.s9 .rw .f{font:500 21px var(--serif);color:var(--ink)}
+.s9 .rw em{font-style:normal;text-align:right;font:600 16px var(--sans);color:#B2CDDF}
+.s9 .tr{grid-column:1/3;display:flex;align-items:center;gap:14px}
+.s9 .ab{height:20px;border-radius:15px;background:linear-gradient(90deg,#596070,#B2CDDF);transform-origin:left}
+.sl.on.s9 .ab{animation:grow 1.2s cubic-bezier(.3,.8,.2,1) both;animation-delay:calc(var(--d) * 140ms + 600ms)}
+.s9 .tr span{font:500 20px var(--serif);white-space:nowrap;color:var(--ink)}
+.s9 .cs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px}
+.s9 .cs .pn{padding:24px 26px;display:flex;flex-direction:column}
+.s9 .cs h3{font-size:25px;white-space:nowrap;display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.s9 .cs h3 span{width:44px;height:44px;border-radius:50%;background:var(--k);display:grid;place-items:center;flex:none}
+.s9 .cs p{font-size:18.5px}
+.s9 .cs .ex sup{font-family:var(--sans);font-size:.55em}
+.s9 .cs .ex{margin-top:auto;padding-top:14px;border-top:1px solid var(--ln);font:500 24px var(--serif);color:var(--ink);white-space:nowrap}
+.s9 .cs .pn:nth-child(1){background:#EAF1F1}.s9 .cs .pn:nth-child(4){background:#EAF1F1}
+</style>
+<section class="sl s9 T-mist" data-t="Applications" data-n="Explain acid strength first: Cl is very electronegative, so it pulls electron density away from O–H (inductive effect) and the anion becomes more stable. One Cl makes the acid about 80 times stronger and three Cl about 13,000 times. Then explain the other four uses shortly. In OF2 oxygen is +2 because F is more electronegative.">
+<div class="st">
+  <div class="hd">
+    <div><p class="kick a">Applications</p><h2 class="a" style="--d:1">Applications of <i>electronegativity</i></h2></div>
+  </div>
+  <div class="g">
+    <div class="pn dk ac a" style="--d:2">
+      <h3>Acid strength</h3>
+      <p>Cl atoms pull electron density away from the O–H group (inductive effect), so H⁺ is lost more easily. Lower pKa = stronger acid.</p>
+      <svg class="acid" viewBox="0 0 590 130" width="540" height="119" aria-label="Trichloroacetic acid: chlorine atoms pull electron density away from the O–H group">
+        <defs><marker id="m9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B2CDDF"/></marker></defs>
+        <g stroke="#757F99" stroke-width="3"><line x1="120" y1="65" x2="120" y2="22"/><line x1="120" y1="65" x2="46" y2="65"/><line x1="120" y1="65" x2="120" y2="108"/><line x1="120" y1="65" x2="232" y2="65"/><line x1="226" y1="65" x2="226" y2="22"/><line x1="238" y1="65" x2="238" y2="22"/><line x1="232" y1="65" x2="330" y2="65"/><line x1="330" y1="65" x2="396" y2="65"/></g>
+        <g font-family="Bodoni Moda,serif" font-size="22" text-anchor="middle">
+          <circle cx="120" cy="18" r="17" fill="#EAF1F1"/><text x="120" y="25" fill="#050608">Cl</text>
+          <circle cx="36" cy="65" r="17" fill="#EAF1F1"/><text x="36" y="72" fill="#050608">Cl</text>
+          <circle cx="120" cy="112" r="17" fill="#EAF1F1"/><text x="120" y="119" fill="#050608">Cl</text>
+          <circle cx="120" cy="65" r="15" fill="#94A9BE"/><text x="120" y="72" fill="#050608">C</text>
+          <circle cx="232" cy="65" r="15" fill="#94A9BE"/><text x="232" y="72" fill="#050608">C</text>
+          <circle cx="232" cy="18" r="15" fill="#C9D9E6"/><text x="232" y="25" fill="#050608">O</text>
+          <circle cx="330" cy="65" r="15" fill="#C9D9E6"/><text x="330" y="72" fill="#050608">O</text>
+          <circle cx="400" cy="65" r="13" fill="#596070"/><text x="400" y="72" fill="#EAF1F1" font-size="19">H</text>
+        </g>
+        <path class="dr" pathLength="1" d="M210 50 L146 50" stroke="#B2CDDF" stroke-width="2" marker-end="url(#m9)" style="--d:5"/>
+        <path class="dr" pathLength="1" d="M312 50 L256 50" stroke="#B2CDDF" stroke-width="2" marker-end="url(#m9)" style="--d:6"/>
+        <text x="400" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" fill="#EAF1F1">δ+</text>
+        <text x="440" y="56" font-family="Inter,sans-serif" font-size="14" fill="#94A9BE">electron density is</text>
+        <text x="440" y="74" font-family="Inter,sans-serif" font-size="14" fill="#94A9BE">pulled toward Cl,</text>
+        <text x="440" y="92" font-family="Inter,sans-serif" font-size="14" fill="#94A9BE">so H⁺ leaves easily</text>
+      </svg>
+      <div class="ar" id="pka"></div>
+      <p class="cap">pKa in water at 25 °C. The right column compares Ka with acetic acid.</p>
+    </div>
+    <div class="cs">
+      <div class="pn a" style="--d:3"><h3><span><svg width="24" height="24" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="none" stroke="#B2CDDF" stroke-width="1.8"/><path d="M9 14h10M14 9v10" stroke="#EAF1F1" stroke-width="1.8"/></svg></span>Oxidation numbers</h3><p>Bonding electrons are given to the more electronegative atom.</p><p class="ex">H₂O: O −2 · OF₂: O +2</p></div>
+      <div class="pn a" style="--d:4"><h3><span><svg width="24" height="24" viewBox="0 0 28 28"><path d="M14 3c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="#B2CDDF" stroke-width="1.8"/></svg></span>Hydrogen bonding</h3><p>H bonded to N, O or F has a large δ+, which makes strong hydrogen bonds.</p><p class="ex">H₂O 100&nbsp;°C · H₂S&nbsp;−60&nbsp;°C</p></div>
+      <div class="pn a" style="--d:5"><h3><span><svg width="24" height="24" viewBox="0 0 28 28"><circle cx="8" cy="14" r="5.5" fill="none" stroke="#B2CDDF" stroke-width="1.8"/><circle cx="20" cy="14" r="5.5" fill="#B2CDDF"/></svg></span>Reaction sites</h3><p>Nucleophiles attack the δ+ carbon in polar bonds.</p><p class="ex">C<sup>δ+</sup>–Cl<sup>δ−</sup> · C<sup>δ+</sup>=O<sup>δ−</sup></p></div>
+      <div class="pn a" style="--d:6"><h3><span><svg width="24" height="24" viewBox="0 0 28 28"><path d="M5 8h18M5 14h12M5 20h16" stroke="#B2CDDF" stroke-width="1.8"/></svg></span>Writing formulas</h3><p>The less electronegative element is written first.</p><p class="ex">NaCl · CO₂ · OF₂</p></div>
+    </div>
+  </div>
+  <div class="ft"><span>Electronegativity · Applications</span><span>9 / 11</span></div>
+</div>
+</section>
+
+<!-- ============ 10 MYTHS ============ -->
+<style>
+.s10 .fl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.s10 .fc{perspective:1600px;height:530px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.s10 .fc:focus-visible{outline:2px solid var(--c6);outline-offset:6px;border-radius:26px}
+.s10 .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.15,1)}
+.s10 .fc.flip .in{transform:rotateY(180deg)}
+.s10 .fa,.s10 .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:32px 30px;display:flex;flex-direction:column}
+.s10 .fa{background:linear-gradient(170deg,#161a22,#050608);color:#EAF1F1;box-shadow:0 40px 80px -40px rgba(5,6,8,.6)}
+.s10 .fb{color:var(--k);transform:rotateY(180deg)}
+.s10 .fc:nth-child(1) .fb{background:#EAF1F1}.s10 .fc:nth-child(2) .fb{background:#C9D9E6}.s10 .fc:nth-child(3) .fb{background:#B2CDDF}.s10 .fc:nth-child(4) .fb{background:#94A9BE}
+.s10 .nb{font:italic 400 100px/1 var(--serif);color:#596070;margin-bottom:auto}
+.s10 .tag{font-size:15px;font-weight:700;color:#94A9BE;margin-bottom:14px}
+.s10 .fb .tag{color:#3b4250}
+.s10 .fa p{font:400 34px/1.15 var(--serif)}
+.s10 .fb b{font:600 28px/1.15 var(--serif);margin-bottom:14px}
+.s10 .fb p{font-size:18.5px;line-height:1.5}
+.s10 .x{margin-top:22px;font-size:14px;color:#757F99}
+.s10 .bt{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.s10 .bt p{font-size:17px;color:var(--sub)}
+.s10 #rev{font:600 17px var(--sans);background:var(--c6);color:var(--k);border:0;border-radius:30px;padding:12px 26px;cursor:pointer;min-height:44px}
+</style>
+<section class="sl s10 T-slate" data-t="Common misunderstandings" data-n="Read each misconception and ask the class if it is true or false, then click the card. Main points: Cl has higher electron affinity but F is more electronegative; CO2 has polar bonds but no dipole moment; HF has ΔEN 1.78 but is covalent; the value of Pb changes with oxidation state.">
+<div class="st">
+  <div class="hd">
+    <div><p class="kick a">Misconceptions</p><h2 class="a" style="--d:1">Common <i>misunderstandings</i></h2></div>
+  </div>
+  <div class="fl">
+    <button class="fc a" style="--d:2" aria-label="Myth one, flip for the correction"><div class="in"><div class="fa"><span class="nb">i</span><span class="tag">Misconception</span><p>Electronegativity is the same as electron affinity.</p><span class="x">Click to see the answer</span></div><div class="fb"><span class="tag">Correct idea</span><b>They are different</b><p>Electron affinity is an energy measured for a free gaseous atom (kJ/mol). Electronegativity is for an atom in a molecule and has no units. Cl has a higher electron affinity than F (349 and 328 kJ/mol), but F is more electronegative.</p></div></div></button>
+    <button class="fc a" style="--d:3" aria-label="Myth two, flip for the correction"><div class="in"><div class="fa"><span class="nb">ii</span><span class="tag">Misconception</span><p>If a molecule has polar bonds, it must be polar.</p><span class="x">Click to see the answer</span></div><div class="fb"><span class="tag">Correct idea</span><b>The shape decides</b><p>In CO₂ (linear) and CCl₄ (tetrahedral) the bond dipoles cancel, so μ = 0. H₂O is bent, so it has μ = 1.85 D.</p></div></div></button>
+    <button class="fc a" style="--d:4" aria-label="Myth three, flip for the correction"><div class="in"><div class="fa"><span class="nb">iii</span><span class="tag">Misconception</span><p>ΔEN above 1.7 always means an ionic bond.</p><span class="x">Click to see the answer</span></div><div class="fb"><span class="tag">Correct idea</span><b>1.7 is only a guide</b><p>H–F has ΔEN = 1.78, but HF is a covalent molecule (b.p. 19.5&nbsp;°C), not an ionic solid. Bond type changes gradually.</p></div></div></button>
+    <button class="fc a" style="--d:5" aria-label="Myth four, flip for the correction"><div class="in"><div class="fa"><span class="nb">iv</span><span class="tag">Misconception</span><p>Each element has only one electronegativity value.</p><span class="x">Click to see the answer</span></div><div class="fb"><span class="tag">Correct idea</span><b>The value can change</b><p>It depends on the scale, the oxidation state and hybridisation. Pb(II) = 1.87 and Pb(IV) = 2.33. An sp carbon is more electronegative than an sp³ carbon.</p></div></div></button>
+  </div>
+  <div class="bt a" style="--d:6"><p>Click a card to see the correct idea.</p><button id="rev">Show all answers</button></div>
+  <div class="ft"><span>Electronegativity · Misconceptions</span><span>10 / 11</span></div>
+</div>
+</section>
+
+<!-- ============ 11 END ============ -->
+<style>
+.s11{background:radial-gradient(120% 95% at 50% 30%,#757F99 0%,#596070 32%,#1a1e27 72%,#050608 100%)}
+.s11::before{display:none}
+.s11 #cv11{position:absolute;left:0;top:0;cursor:crosshair}
+.s11 .t{position:absolute;left:96px;top:58px;right:96px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.s11 .t .kick{margin:0;color:#C9D9E6}
+.s11 .sup{padding:12px 24px;border-radius:30px;background:rgba(5,6,8,.55);color:#94A9BE;font-size:14px;text-align:right}
+.s11 .sup b{display:block;font:500 24px var(--serif);color:#EAF1F1}
+.s11 .q{position:absolute;left:0;right:0;top:474px;text-align:center;font:italic 400 46px var(--serif);color:#EAF1F1;pointer-events:none}
+.s11 .hint{position:absolute;left:0;right:0;top:532px;text-align:center;font-size:16px;color:#B2CDDF;pointer-events:none}
+.s11 .sum{position:absolute;left:96px;right:96px;top:628px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;pointer-events:none}
+.s11 .sum div{padding:20px 24px;border-radius:22px;background:rgba(5,6,8,.5);border:1px solid rgba(178,205,223,.16);display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.s11 .sum span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:500 22px var(--serif);color:#050608}
+.s11 .sum p{font-size:17px;line-height:1.45;color:#C9D9E6}
+.s11 .sum b{color:#EAF1F1}
+.s11 .rf{position:absolute;left:96px;right:96px;bottom:24px;font-size:12.5px;line-height:1.5;color:#94A9BE;text-align:center;pointer-events:none}
+</style>
+<section class="sl s11 T-slate" data-t="Thank you" data-n="Give a short summary using the three boxes, then thank Dr. Bayan Faiq and the class and ask for questions. The dots change between Thank you and Any questions? A fluorine atom moves through the text by itself; you can also move the mouse to control it, and click to make a wave. Possible questions: why is F more electronegative than Cl if Cl has higher electron affinity? Why is CO2 non-polar?">
+<div class="st">
+  <canvas id="cv11"></canvas>
+  <div class="t"><p class="kick a">Conclusion</p><p class="sup a" style="--d:1">Supervised by<b>Dr. Bayan Faiq</b></p></div>
+  <p class="hint a" style="--d:7">Move the mouse over the dots: it works like a fluorine atom and attracts the electrons. Click to make a wave.</p>
+  <div class="sum">
+    <div class="a" style="--d:8"><span style="background:#EAF1F1">χ</span><p><b>Electronegativity</b> is the attraction of a bonded atom for the shared electrons.</p></div>
+    <div class="a" style="--d:9"><span style="background:#B2CDDF">↗</span><p><b>It increases</b> across a period and decreases down a group. F is the highest (3.98).</p></div>
+    <div class="a" style="--d:10"><span style="background:#94A9BE">Δ</span><p><b>ΔEN</b> shows the bond type, and the shape decides if a molecule is polar.</p></div>
+  </div>
+  <p class="rf a" style="--d:11">References: Pauling, J. Am. Chem. Soc. 1932, 54, 3570 · Mulliken, J. Chem. Phys. 1934, 2, 782 · Allred &amp; Rochow, J. Inorg. Nucl. Chem. 1958, 5, 264 · Allen, J. Am. Chem. Soc. 1989, 111, 9003 · Cordero et al., Dalton Trans. 2008, 2832 · Housecroft &amp; Sharpe, Inorganic Chemistry · IUPAC Gold Book</p>
+</div>
+</section>
+</main>
+
+<!-- ============ CHROME ============ -->
+<style>
+#wipe{position:fixed;left:0;right:0;top:0;bottom:var(--nh,48px);z-index:9;pointer-events:none;display:flex;flex-direction:column;overflow:hidden}
+#wipe i{flex:1;width:130%;margin-left:-15%;border-radius:999px;transform:translateX(110%)}
+#wipe.run i{animation:wp 1.3s var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
+#wipe.run.back i{animation-name:wpb}
+#nav{position:fixed;left:0;right:0;bottom:0;min-height:48px;display:flex;align-items:center;gap:10px;padding:6px max(14px,2vw,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(14px,2vw,env(safe-area-inset-left,0px));z-index:10;background:#050608}
+#fs{display:flex!important;gap:8px;align-items:center;padding:0 14px!important;background:#EAF1F1!important;color:#050608!important;border-color:#EAF1F1!important}
+#fs:hover,#fs:focus-visible{background:#B2CDDF!important}
+#fs svg{flex:none}
+#toast{position:fixed;left:50%;bottom:calc(var(--nh,48px) + 14px);transform:translate(-50%,10px);max-width:min(560px,calc(100% - 32px));padding:14px 18px;border-radius:16px;background:#050608;color:#C9D9E6;font-size:14px;line-height:1.45;box-shadow:0 20px 50px rgba(5,6,8,.5);opacity:0;pointer-events:none;transition:all .35s var(--ease);z-index:13}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#rot{position:fixed;inset:0;z-index:20;background:#596070;color:#EAF1F1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px;text-align:center}
+#rot.show{display:flex}
+#rot p{font:500 26px/1.25 var(--serif);max-width:300px}
+#rot small{font-size:15px;color:#C9D9E6;max-width:300px}
+#rot button{font:600 16px var(--sans);background:#EAF1F1;color:#050608;border:0;border-radius:30px;padding:12px 26px;min-height:44px;cursor:pointer}
+@keyframes turn{0%,20%{transform:rotate(0)}45%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rot svg{animation:turn 2.6s var(--ease) infinite}
+#nav button{height:36px;min-width:36px;border-radius:18px;border:1px solid #252a35;background:#11141a;color:#C9D9E6;font:600 13.5px var(--sans);cursor:pointer;flex:none;padding:0 12px;display:grid;place-items:center}
+#nav button:hover,#nav button:focus-visible,#nav button.on{background:#EAF1F1;color:#050608;outline:none}
+#prog{flex:1;display:flex;gap:4px;align-items:center}
+#prog i{flex:1;height:6px;border-radius:3px;background:#1c2029;cursor:pointer;position:relative;overflow:hidden}
+#prog i::after{content:"";position:absolute;inset:0;background:var(--pc);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+#prog i.done::after{transform:scaleX(1)}
+#cnt{font-size:13px;color:#94A9BE;flex:none;min-width:44px;text-align:center}
+#tm{font-variant-numeric:tabular-nums}
+#notes{position:fixed;left:50%;bottom:60px;width:min(860px,calc(100% - 32px));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .4s var(--ease);z-index:11;padding:20px 24px;border-radius:20px;background:#050608;color:#C9D9E6;box-shadow:0 30px 80px rgba(5,6,8,.6)}
+#notes.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#notes h4{margin:0 0 6px;font:600 13.5px var(--sans);color:#94A9BE}
+#notes p{font-size:16px;line-height:1.55}
+#ov{position:fixed;inset:0;z-index:12;background:rgba(5,6,8,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+#ov.show{opacity:1;pointer-events:auto}
+#ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;width:min(1100px,calc(100% - 32px));max-height:calc(100% - 40px);overflow:auto;padding:6px}
+#ovg button{text-align:left;padding:18px 20px;border-radius:18px;border:0;color:#050608;cursor:pointer;min-height:120px;display:flex;flex-direction:column;gap:6px;font:inherit;transition:transform .25s}
+#ovg button:hover,#ovg button:focus-visible{transform:translateY(-4px);outline:none}
+#ovg button.cur{box-shadow:0 0 0 3px #EAF1F1}
+#ovg small{font-size:13px;opacity:.75;font-weight:600}
+#ovg b{font:500 24px var(--serif)}
+@media (max-width:760px),(max-height:520px){#nav{min-height:40px;gap:6px;padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#nav button{height:32px;min-width:32px;padding:0 9px;font-size:12px}#tm,#bo,#bn{display:none!important}#fs span{display:none}#fs{padding:0 9px!important}#cnt{min-width:34px;font-size:12px}#prog{gap:2px}#prog i{height:4px}}
+</style>
+<div id="wipe" aria-hidden="true"><i style="background:#050608;--i:0"></i><i style="background:#596070;--i:1"></i><i style="background:#757F99;--i:2"></i><i style="background:#94A9BE;--i:3"></i><i style="background:#B2CDDF;--i:4"></i><i style="background:#C9D9E6;--i:5"></i><i style="background:#EAF1F1;--i:6"></i></div>
+<nav id="nav" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <div id="prog"></div>
+  <span id="cnt">1 / 11</span>
+  <button id="tm" aria-label="Start or pause the timer">0:00</button>
+  <button id="bn" aria-label="Speaker notes">Notes</button>
+  <button id="bo" aria-label="All slides">Slides</button>
+  <button id="mo" aria-label="Turn on animations" style="display:none">Turn on animations</button>
+  <button id="fs" aria-label="Full screen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg><span>Full screen</span></button>
+  <button id="next" aria-label="Next slide">→</button>
+</nav>
+<div id="notes" role="note"><h4 id="nh"></h4><p id="nt"></p></div>
+<div id="ov" role="dialog" aria-label="All slides"><div id="ovg"></div></div>
+<div id="toast" role="status"></div>
+<div id="rot" role="dialog" aria-label="Rotate your device"><svg width="70" height="70" viewBox="0 0 70 70" fill="none"><rect x="22" y="8" width="26" height="54" rx="5" stroke="#EAF1F1" stroke-width="3"/><circle cx="35" cy="54" r="2.5" fill="#EAF1F1"/></svg><p>Turn your phone sideways to watch the presentation</p><small>The slides are made for a wide screen. Full screen also helps.</small><button id="rotok">Continue anyway</button></div>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const slides=$$('.sl'),N=slides.length;
+let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{if(reduce&&localStorage.getItem('motion')==='1'){reduce=false;document.documentElement.classList.add('motion')}}catch(e){}
+let cur=-1;
+
+/* ---------- colour ---------- */
+const STOPS=[[0.7,[30,34,43]],[1.5,[89,96,112]],[2.2,[117,127,153]],[2.8,[148,169,190]],[3.3,[178,205,223]],[3.98,[234,241,241]]];
+const colA=v=>{if(v<=STOPS[0][0])return STOPS[0][1].slice();for(let i=1;i<STOPS.length;i++)if(v<=STOPS[i][0]){const[a,A]=STOPS[i-1],[b,B]=STOPS[i],t=(v-a)/(b-a);return A.map((x,k)=>x+(B[k]-x)*t)}return STOPS[STOPS.length-1][1].slice()};
+const rgb=(c,k=1,al=1)=>`rgba(${c.map(x=>Math.round(Math.max(0,Math.min(255,x*k)))).join(',')},${al})`;
+const col=v=>rgb(colA(v));
+const GRAD='linear-gradient(90deg,'+STOPS.map(s=>rgb(s[1])+' '+((s[0]-0.7)/3.28*100).toFixed(1)+'%').join(',')+')';
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const mk=(id,w,h,R=2)=>{const c=$(id);c.width=w*R;c.height=h*R;c.style.width=w+'px';c.style.height=h+'px';const x=c.getContext('2d');x.scale(R,R);return x};
+const sphere=(x,cx,cy,r,base,label,fs)=>{const g=x.createRadialGradient(cx-r*.35,cy-r*.4,r*.1,cx,cy,r);g.addColorStop(0,'#ffffff');g.addColorStop(.45,rgb(base));g.addColorStop(1,rgb(base,.45));x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();if(label){x.fillStyle='#050608';x.font=`500 ${fs}px "Bodoni Moda",Didot,serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(label,cx,cy+fs*.06)}};
+
+/* ---------- scale ---------- */
+const fit=()=>{const r=document.documentElement,nh=$('#nav').offsetHeight;r.style.setProperty('--nh',nh+'px');const d=$('#deck');r.style.setProperty('--s',Math.min(d.clientWidth/1600,d.clientHeight/900));
+  const port=matchMedia('(orientation: portrait) and (max-width: 600px)').matches;let ok=false;try{ok=sessionStorage.getItem('rotok')==='1'}catch(e){}$('#rot').classList.toggle('show',port&&!ok)};
+fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));
+$('#rotok').onclick=()=>{try{sessionStorage.setItem('rotok','1')}catch(e){}$('#rot').classList.remove('show')};
+
+/* ---------- 3D electron cloud (title) ---------- */
+const C1=(()=>{const P=[],A=-120,B=90;
+  for(let i=0;i<3200;i++){const r=Math.random();let x,y,z;
+    if(r<.42){x=B+gauss()*52;y=gauss()*52;z=gauss()*52}
+    else if(r<.55){x=A+gauss()*28;y=gauss()*28;z=gauss()*28}
+    else{const t=Math.random()**.55,s=18+34*Math.sin(Math.PI*t);x=A+(B-A)*t;y=gauss()*s;z=gauss()*s}
+    P.push([x,y,z,colA(1.6+2.38*Math.min(1,Math.max(0,(x-A)/(B-A+50))))])}
+  return{P,A,B}})();
+const x1=mk('#cv1',560,560);
+const drawCloud=t=>{const x=x1,W=560,H=560,C=C1;
+  x.clearRect(0,0,W,H);const a=.75*Math.sin(t*.00022),b=.32,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cx=W/2,cy=H/2,F=1100;
+  const pr=(px,py,pz)=>{const xr=px*ca+pz*sa,z1=-px*sa+pz*ca,yr=py*cb-z1*sb,zr=py*sb+z1*cb,f=F/(F-zr);return[cx+xr*f*1.2,cy+yr*f*1.2,zr,f]};
+  const nA=pr(C.A,0,0),nB=pr(C.B,0,0);
+  const g=x.createRadialGradient(nB[0],nB[1],10,nB[0],nB[1],W*.45);g.addColorStop(0,'rgba(178,205,223,.18)');g.addColorStop(1,'rgba(178,205,223,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const pts=C.P.map(p=>{const q=pr(p[0]+Math.sin(t*.001+p[1])*1.5,p[1],p[2]);q.push(p[3]);return q});
+  const draw=back=>{for(const q of pts){if((q[2]<0)!==back)continue;const al=Math.max(.08,Math.min(.85,.45+q[2]/220)),s=1.5*q[3];x.fillStyle=rgb(q[4],1,al);x.fillRect(q[0],q[1],s,s)}};
+  draw(true);
+  const order=nA[2]<nB[2]?[[nA,38,'H',32,[148,169,190]],[nB,60,'F',52,[201,217,230]]]:[[nB,60,'F',52,[201,217,230]],[nA,38,'H',32,[148,169,190]]];
+  for(const[n,r,l,fs,c]of order)sphere(x,n[0],n[1],r*n[3],c,l,fs*n[3]);
+  draw(false);
+  x.font='400 30px Inter,sans-serif';x.textAlign='center';x.fillStyle='#94A9BE';x.fillText('δ+',nA[0],nA[1]-56*nA[3]);x.fillStyle='#EAF1F1';x.fillText('δ−',nB[0],nB[1]-84*nB[3])};
+
+/* ---------- title: electrons flowing into the atom ---------- */
+{const h=$('.s1 h1');h.innerHTML=[...h.textContent].map((c,i)=>`<span class="ch" style="--i:${i}" aria-hidden="true">${c}</span>`).join('')}
+const xb=mk('#cv1b',1600,900,1.5),FC=[1240,430],FCOL=['#596070','#757F99','#94A9BE','#050608'];
+const spawn=p=>{for(let k=0;k<20;k++){const a=Math.random()*7,r=380+Math.random()*420;p.x=FC[0]+Math.cos(a)*r;p.y=FC[1]+Math.sin(a)*r;if(p.x>900&&p.x<1600&&p.y>0&&p.y<900)break}p.px=p.x;p.py=p.y;const dx=FC[0]-p.x,dy=FC[1]-p.y,d=Math.hypot(dx,dy);p.vx=-dy/d*1.2;p.vy=dx/d*1.2;p.c=FCOL[Math.floor(Math.random()*4)];p.w=1+Math.random()*2.2;p.life=0};
+const FL=Array.from({length:150},()=>{const p={};spawn(p);p.life=Math.random()*60;return p});
+const drawFlow=()=>{const x=xb;x.clearRect(0,0,1600,900);x.lineCap='round';
+  for(const p of FL){const dx=FC[0]-p.x,dy=FC[1]-p.y,d=Math.hypot(dx,dy);p.vx+=dx/d*.05-dy/d*.012;p.vy+=dy/d*.05+dx/d*.012;p.vx*=.992;p.vy*=.992;p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.life++;
+    if(d<300||p.x<880||p.life>900){spawn(p);continue}
+    x.strokeStyle=p.c;x.globalAlpha=Math.min(1,p.life/40)*.55;x.lineWidth=p.w;x.beginPath();x.moveTo(p.px-p.vx*5,p.py-p.vy*5);x.lineTo(p.x,p.y);x.stroke()}
+  x.globalAlpha=1};
+
+/* ---------- intro density figure ---------- */
+const x2=mk('#cv2',724,560);
+const D2=(()=>{const H=190,Cl=520,P=[];for(let i=0;i<1200;i++){const r=Math.random();let x,y;
+  if(r<.24){x=H+gauss()*38;y=gauss()*38}else if(r<.68){x=Cl+gauss()*56;y=gauss()*56}else{const t=Math.random()**.7;x=H+(Cl-H)*t;y=gauss()*(18+26*Math.sin(Math.PI*t))}
+  P.push({x,y,ph:Math.random()*7,w:.6+Math.random(),j:3+Math.random()*5})}
+  const bins=new Array(90).fill(0);for(const p of P){const k=Math.floor((p.x-60)/(600/90));if(k>=0&&k<90)bins[k]++}
+  const sm=bins.map((_,i)=>{let s=0,c=0;for(let d=-3;d<=3;d++){const v=bins[i+d];if(v!==undefined){s+=v;c++}}return s/c});
+  const mean=P.reduce((s,p)=>s+p.x,0)/P.length;return{H,Cl,P,sm,mean}})();
+const drawIntro=t=>{const x=x2,W=724,cy=210;x.clearRect(0,0,W,560);
+  for(const p of D2.P){const px=p.x+Math.cos(p.ph+t*.0012*p.w)*p.j,py=cy+p.y+Math.sin(p.ph+t*.0012*p.w)*p.j,v=1.4+2.5*Math.min(1,Math.max(0,(px-150)/420));x.fillStyle=rgb(colA(v),1,.6);x.fillRect(px,py,2.2,2.2)}
+  sphere(x,D2.H,cy,44,[148,169,190],'H',36);sphere(x,D2.Cl,cy,72,[201,217,230],'Cl',54);
+  x.font='400 30px Inter,sans-serif';x.textAlign='center';x.fillStyle='#94A9BE';x.fillText('δ+',D2.H,cy-78);x.fillStyle='#EAF1F1';x.fillText('δ−',D2.Cl,cy-110);
+  x.font='600 15px Inter,sans-serif';x.fillStyle='#94A9BE';x.fillText('χ = 2.20',D2.H,cy+70);x.fillStyle='#C9D9E6';x.fillText('χ = 3.16',D2.Cl,cy+100);
+  const ap=(Math.sin(t*.002)+1)/2*14;x.strokeStyle='#EAF1F1';x.lineWidth=2;x.beginPath();x.moveTo(262,cy-58);x.lineTo(418+ap,cy-58);x.stroke();x.beginPath();x.moveTo(430+ap,cy-58);x.lineTo(416+ap,cy-66);x.lineTo(416+ap,cy-50);x.closePath();x.fillStyle='#EAF1F1';x.fill();x.lineWidth=1;
+  x.font='500 14px Inter,sans-serif';x.fillStyle='#C9D9E6';x.fillText('electrons pulled toward Cl',345,cy-74);
+  const top=380,h=110,max=Math.max(...D2.sm),bw=600/90;
+  x.beginPath();x.moveTo(60,top+h);D2.sm.forEach((v,i)=>x.lineTo(60+i*bw,top+h-v/max*h));x.lineTo(660,top+h);x.closePath();
+  const g=x.createLinearGradient(60,0,660,0);g.addColorStop(0,'rgba(117,127,153,.55)');g.addColorStop(1,'rgba(234,241,241,.6)');x.fillStyle=g;x.fill();
+  x.strokeStyle='#2c3240';x.beginPath();x.moveTo(40,top+h+.5);x.lineTo(684,top+h+.5);x.stroke();
+  const mid=(D2.H+D2.Cl)/2;x.setLineDash([5,6]);x.strokeStyle='#757F99';x.beginPath();x.moveTo(mid,top-14);x.lineTo(mid,top+h);x.stroke();x.setLineDash([]);
+  x.strokeStyle='#EAF1F1';x.lineWidth=2;x.beginPath();x.moveTo(D2.mean,top-14);x.lineTo(D2.mean,top+h);x.stroke();x.lineWidth=1;
+  x.font='500 14px Inter,sans-serif';x.textAlign='center';x.fillStyle='#94A9BE';x.fillText('bond midpoint',mid-60,top-22);x.fillStyle='#EAF1F1';x.fillText('density centre',D2.mean+58,top-22);
+  x.textAlign='left';x.fillStyle='#757F99';x.fillText('Electron density of the bonding pair along the H–Cl bond',40,top+h+30)};
+
+/* ---------- slide 3 scale ---------- */
+const bar=$('#enbar');bar.style.background=GRAD;
+bar.innerHTML=[['Cs',0.79],['Al',1.61],['H',2.20],['C',2.55],['N',3.04],['O',3.44],['F',3.98]].map(([s,v])=>`<span class="mk" style="left:${((v-0.7)/3.3*100).toFixed(1)}%"><b>${s}</b>${v.toFixed(2)}</span>`).join('');
+
+/* ---------- slide 4 chart ---------- */
+const SC=[['F',3.98,4.10,4.19],['O',3.44,3.50,3.61],['Cl',3.16,2.83,2.87],['N',3.04,3.07,3.07],['C',2.55,2.50,2.54],['H',2.20,2.20,2.30]];
+$('#sc4').innerHTML=SC.map((r,i)=>`<div class="grp">${[1,2,3].map(k=>`<i data-v="${r[k].toFixed(2)}" style="height:${r[k]/4.6*100}%;background:${['#EAF1F1','#94A9BE','#596070'][k-1]};--d:${i*3+k}"></i>`).join('')}</div>`).join('');
+$('#sx4').innerHTML=SC.map(r=>`<span>${r[0]}</span>`).join('');
+
+/* ---------- slide 5 periodic table ---------- */
+const PT='H 1 1 2.20 Hydrogen;He 2 18 - Helium;Li 3 1 0.98 Lithium;Be 4 2 1.57 Beryllium;B 5 13 2.04 Boron;C 6 14 2.55 Carbon;N 7 15 3.04 Nitrogen;O 8 16 3.44 Oxygen;F 9 17 3.98 Fluorine;Ne 10 18 - Neon;Na 11 1 0.93 Sodium;Mg 12 2 1.31 Magnesium;Al 13 13 1.61 Aluminium;Si 14 14 1.90 Silicon;P 15 15 2.19 Phosphorus;S 16 16 2.58 Sulfur;Cl 17 17 3.16 Chlorine;Ar 18 18 - Argon;K 19 1 0.82 Potassium;Ca 20 2 1.00 Calcium;Sc 21 3 1.36 Scandium;Ti 22 4 1.54 Titanium;V 23 5 1.63 Vanadium;Cr 24 6 1.66 Chromium;Mn 25 7 1.55 Manganese;Fe 26 8 1.83 Iron;Co 27 9 1.88 Cobalt;Ni 28 10 1.91 Nickel;Cu 29 11 1.90 Copper;Zn 30 12 1.65 Zinc;Ga 31 13 1.81 Gallium;Ge 32 14 2.01 Germanium;As 33 15 2.18 Arsenic;Se 34 16 2.55 Selenium;Br 35 17 2.96 Bromine;Kr 36 18 3.00 Krypton;Rb 37 1 0.82 Rubidium;Sr 38 2 0.95 Strontium;Y 39 3 1.22 Yttrium;Zr 40 4 1.33 Zirconium;Nb 41 5 1.6 Niobium;Mo 42 6 2.16 Molybdenum;Tc 43 7 1.9 Technetium;Ru 44 8 2.2 Ruthenium;Rh 45 9 2.28 Rhodium;Pd 46 10 2.20 Palladium;Ag 47 11 1.93 Silver;Cd 48 12 1.69 Cadmium;In 49 13 1.78 Indium;Sn 50 14 1.96 Tin;Sb 51 15 2.05 Antimony;Te 52 16 2.1 Tellurium;I 53 17 2.66 Iodine;Xe 54 18 2.60 Xenon;Cs 55 1 0.79 Caesium;Ba 56 2 0.89 Barium;La 57 3 1.10 Lanthanum;Hf 72 4 1.3 Hafnium;Ta 73 5 1.5 Tantalum;W 74 6 2.36 Tungsten;Re 75 7 1.9 Rhenium;Os 76 8 2.2 Osmium;Ir 77 9 2.20 Iridium;Pt 78 10 2.28 Platinum;Au 79 11 2.54 Gold;Hg 80 12 2.00 Mercury;Tl 81 13 1.62 Thallium;Pb 82 14 1.87 Lead;Bi 83 15 2.02 Bismuth;Po 84 16 2.0 Polonium;At 85 17 2.2 Astatine;Rn 86 18 2.2 Radon;Fr 87 1 0.7 Francium;Ra 88 2 0.9 Radium;Ac 89 3 1.1 Actinium'
+  .split(';').map(r=>{let[s,z,g,v,n]=r.split(' ');z=+z;return{s,z,g:+g,v:v==='-'?null:+v,n,p:z<=2?1:z<=10?2:z<=18?3:z<=36?4:z<=54?5:z<=86?6:7}});
+const NOTES={F:'The most electronegative element.',Cs:'Lowest measured value.',Fr:'Estimated value only.',H:'Used as a reference in Pauling’s scale.',He:'No Pauling value: forms no stable compounds.',Ne:'No Pauling value: forms no stable compounds.',Ar:'No Pauling value: forms no stable compounds.',Xe:'Has a value because it forms compounds like XeF₂.',Kr:'Has a value because it forms KrF₂.',Pb:'1.87 for Pb(II); 2.33 for Pb(IV).',O:'Second highest after fluorine.',Au:'High for a metal; gold can form the auride ion Au⁻.'};
+const tx=v=>v===null||v>=2.6?'#050608':'#EAF1F1';
+$('#pt').innerHTML=PT.map((e,i)=>`<button class="el" data-i="${i}" style="left:${(e.g-1)*70}px;top:${(e.p-1)*70}px;background:${e.v===null?'#14171e':col(e.v)};color:${e.v===null?'#596070':tx(e.v)};--d:${e.g+e.p*2}"${e.s==='F'?' data-pk':''} aria-label="${e.n}, ${e.v===null?'no value':'electronegativity '+e.v}"><b>${e.s}</b><small>${e.v===null?'—':e.v.toFixed(2)}</small></button>`).join('');
+$('#gb').style.background=GRAD;
+const show=i=>{const e=PT[i];$$('.el').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));const big=$('#ibig');big.style.background=e.v===null?'#14171e':col(e.v);big.style.color=e.v===null?'#596070':tx(e.v);
+  $('#isym').textContent=e.s;$('#iz').textContent=e.z;$('#inm').textContent=e.n;$('#ival').textContent=e.v===null?'No Pauling value':'χ = '+(e.s==='Fr'?'≈ 0.7':e.v.toFixed(2));$('#inote').textContent=NOTES[e.s]||('Period '+e.p+', group '+e.g+'.')};
+['click','mouseover','focusin'].forEach(ev=>$('#pt').addEventListener(ev,e=>{const b=e.target.closest('.el');if(b)show(+b.dataset.i)}));
+show(8);
+const x5=mk('#cv5',1408,590);let th=-.42,v3=false,drag=null;
+const draw3D=t=>{const x=x5,W=1408,H=590;x.clearRect(0,0,W,H);const a=drag?th:th+.18*Math.sin(t*.00035),ca=Math.cos(a),sa=Math.sin(a),S=62,K=.5,cx=W/2,cy=H/2+100,hs=.42,HM=42;
+  const rot=(X,Z)=>[X*ca-Z*sa,X*sa+Z*ca],P=(X,Z,h)=>{const[r,z]=rot(X,Z);return[cx+r*S,cy+z*S*K-h]};
+  const fl=[[-9.5,-4],[9.5,-4],[9.5,4],[-9.5,4]].map(([X,Z])=>P(X,Z,0));x.fillStyle='rgba(234,241,241,.03)';x.strokeStyle='#1c2029';x.beginPath();fl.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();x.stroke();
+  const it=PT.map(e=>{const X=e.g-9.5,Z=e.p-4;return{e,X,Z,d:rot(X,Z)[1]}}).sort((p,q)=>p.d-q.d);
+  const C4=[[-hs,-hs],[hs,-hs],[hs,hs],[-hs,hs]],NR=[[0,-1],[1,0],[0,1],[-1,0]];
+  for(const{e,X,Z}of it){const h=(e.v??.06)*HM,c=e.v===null?[24,28,36]:colA(e.v);
+    const b=C4.map(([u,w])=>P(X+u,Z+w,0)),tp=C4.map(([u,w])=>P(X+u,Z+w,h));
+    for(let i=0;i<4;i++){const[nx,nz]=rot(NR[i][0],NR[i][1]);if(nz<=0)continue;const j=(i+1)%4,k=.42+.3*(nx*-.55+nz*.85);x.fillStyle=rgb(c,k);x.beginPath();x.moveTo(b[i][0],b[i][1]);x.lineTo(b[j][0],b[j][1]);x.lineTo(tp[j][0],tp[j][1]);x.lineTo(tp[i][0],tp[i][1]);x.closePath();x.fill()}
+    x.fillStyle=rgb(c,1.05);x.strokeStyle='rgba(5,6,8,.55)';x.beginPath();tp.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();x.stroke();
+    const m=P(X,Z,h);x.fillStyle=e.v===null?'#596070':tx(e.v);x.font=`600 ${e.s==='F'?15:12}px Inter,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(e.s,m[0],m[1])}
+  const f=it.find(o=>o.e.s==='F'),fp=P(f.X,f.Z,3.98*HM);x.strokeStyle='#EAF1F1';x.beginPath();x.moveTo(fp[0],fp[1]-12);x.lineTo(fp[0],fp[1]-50);x.stroke();x.fillStyle='#EAF1F1';x.font='500 22px "Bodoni Moda",serif';x.fillText('F 3.98',fp[0],fp[1]-66);
+  const cs=it.find(o=>o.e.s==='Cs'),cp=P(cs.X,cs.Z,.79*HM);x.strokeStyle='#757F99';x.beginPath();x.moveTo(cp[0],cp[1]-10);x.lineTo(cp[0]-30,cp[1]-40);x.stroke();x.fillStyle='#94A9BE';x.fillText('Cs 0.79',cp[0]-70,cp[1]-48)};
+const cv5=$('#cv5');
+cv5.addEventListener('pointerdown',e=>{drag={x:e.clientX,th};cv5.setPointerCapture(e.pointerId);cv5.style.cursor='grabbing'});
+cv5.addEventListener('pointermove',e=>{if(drag)th=drag.th+(e.clientX-drag.x)*.006/parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'))});
+cv5.addEventListener('pointerup',()=>{drag=null;cv5.style.cursor='grab'});
+const setView=b=>{v3=b;if(reduce&&b)requestAnimationFrame(()=>draw3D(0));$('.s5 .board').classList.toggle('v3',b);$('#v3d').classList.toggle('on',b);$('#v2d').classList.toggle('on',!b);$('#hint5').textContent=b?'The height of each column is χ. Drag to rotate. F is the highest point and Cs and Fr are the lowest.':'Click any element to see its value. He, Ne and Ar have no value because they do not form stable compounds.';save()};
+$('#v2d').onclick=()=>setView(false);$('#v3d').onclick=()=>setView(true);
+
+/* ---------- slide 6 charts ---------- */
+const chart=(id,data,zmax,sh)=>{const w=640,top=36,ch=190,x0=70,x1=w-60,lo=.5,hi=4.2,X=i=>x0+(x1-x0)*i/(data.length-1),Y=v=>top+ch-(v-lo)/(hi-lo)*ch;let s='<defs><linearGradient id="ga'+id.slice(-1)+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#94A9BE" stop-opacity=".35"/><stop offset="1" stop-color="#94A9BE" stop-opacity="0"/></linearGradient></defs>';
+  [1,2,3,4].forEach(g=>{s+=`<line x1="${x0-24}" x2="${x1+24}" y1="${Y(g)}" y2="${Y(g)}" stroke="#1c2029"/><text x="${x0-34}" y="${Y(g)+5}" fill="#596070" font-size="13" text-anchor="end" font-family="Inter">${g}</text>`});
+  data.forEach((p,i)=>{const bh=p[3]/zmax*ch*.8;s+=`<rect class="bx" x="${X(i)-11}" y="${top+ch-bh}" width="22" height="${bh}" rx="3" fill="#596070" opacity=".85" style="--d:${i}"/><text x="${X(i)}" y="${top+ch+18}" text-anchor="middle" fill="#757F99" font-size="12.5" font-family="Inter">${p[3].toFixed(2)}</text>`});
+  const d=data.map((p,i)=>(i?'L':'M')+X(i)+' '+Y(p[1])).join(' ');
+  s+=`<path d="${d} L${X(data.length-1)} ${top+ch} L${X(0)} ${top+ch}Z" fill="url(#ga${id.slice(-1)})"/><path class="dr" pathLength="1" d="${d}" fill="none" stroke="#EAF1F1" stroke-width="3" stroke-linejoin="round" style="--d:4"/>`;
+  data.forEach((p,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(p[1])}" r="7" fill="${col(p[1])}" stroke="#050608" stroke-width="3"/><text x="${X(i)}" y="${Y(p[1])-16}" text-anchor="middle" fill="#EAF1F1" font-size="15" font-weight="600" font-family="Inter">${p[1].toFixed(2)}</text>`});
+  const cy=top+ch+100;
+  data.forEach((p,i)=>{const r=p[2]*.3;s+=`<circle cx="${X(i)}" cy="${cy}" r="${r}" fill="url(#sB)"/>${Array.from({length:sh[i]},(_,k)=>`<circle cx="${X(i)}" cy="${cy}" r="${(r*(k+1)/sh[i]).toFixed(1)}" fill="none" stroke="#050608" stroke-opacity=".28"/>`).join('')}<text x="${X(i)}" y="${cy+8}" text-anchor="middle" fill="#050608" font-size="22" font-family="Bodoni Moda,serif" font-weight="500">${p[0]}</text><text x="${X(i)}" y="${cy+r+19}" text-anchor="middle" fill="#596070" font-size="13" font-family="Inter">${p[2]} pm</text>`});
+  $(id).innerHTML=s};
+chart('#ch1',[['Li',0.98,128,1.30],['Be',1.57,96,1.95],['B',2.04,84,2.60],['C',2.55,76,3.25],['N',3.04,71,3.90],['O',3.44,66,4.55],['F',3.98,57,5.20]],8,[2,2,2,2,2,2,2]);
+chart('#ch2',[['F',3.98,57,5.20],['Cl',3.16,102,6.10],['Br',2.96,120,7.60],['I',2.66,139,7.60],['At',2.2,150,7.60]],8,[2,3,4,5,6]);
+
+/* ---------- slide 7 ESP explorer ---------- */
+const x7=mk('#cv7',920,440),GW=320,GH=153,off=document.createElement('canvas');off.width=GW;off.height=GH;const ox=off.getContext('2d'),img=ox.createImageData(GW,GH);
+const PRE=[['H','H',0],['C','H',0.35],['H','Cl',0.96],['H','O',1.24],['H','F',1.78],['Na','Cl',2.23],['Cs','F',3.19]];
+$('#ps').insertAdjacentHTML('beforeend',PRE.map((p,i)=>`<button data-i="${i}">${p[0]}–${p[1]} · ${p[2].toFixed(2)}</button>`).join(''));
+const rng=$('#den');let td=.96,cd=.96,lab=['H','Cl'],pre=2,dirty=true;
+const AX=300,BX=620,CY=215,ESP=[[42,48,60],[89,96,112],[148,169,190],[234,241,241]];
+const espCol=v=>{v=Math.max(0,Math.min(1,v))*3;const i=Math.min(2,Math.floor(v)),t=v-i;return ESP[i].map((a,k)=>a+(ESP[i+1][k]-a)*t)};
+const drawESP=()=>{const d=cd,t=d/3.3,q=1-Math.exp(-d*d/4),ion=Math.max(0,Math.min(1,(d-1.4)/.8)),RA=92-34*ion,RB=96+20*ion,sx=920/GW,sy=440/GH;
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const px=i*sx,py=j*sy,dA=Math.hypot(px-AX,py-CY),dB=Math.hypot(px-BX,py-CY);
+    const sg=px<AX?dA:px>BX?dB:Math.abs(py-CY);
+    const rho=Math.exp(-((dA/RA)**2))+Math.exp(-((dB/RB)**2))+.7*(1-ion)*Math.exp(-((sg/55)**2));
+    const phi=q*(70/(dA+50)-70/(dB+50))*1.6,c=espCol(.62-phi*.9);
+    const al=Math.max(0,Math.min(1,(rho-.1)/.3)),band=Math.abs(rho-.26)<.014?1:0,o=(j*GW+i)*4;
+    img.data[o]=band?234:c[0];img.data[o+1]=band?241:c[1];img.data[o+2]=band?241:c[2];img.data[o+3]=(band?.6:al*.92)*255}
+  ox.putImageData(img,0,0);const x=x7;x.clearRect(0,0,920,440);x.imageSmoothingEnabled=true;x.drawImage(off,0,0,920,440);
+  const rA=34-8*ion,rB=34+10*ion;sphere(x,AX,CY,rA,[148,169,190],lab[0],lab[0].length>1?26:30);sphere(x,BX,CY,rB,[201,217,230],lab[1],lab[1].length>1?30:34);
+  const ex=(AX+BX)/2+(BX-AX)/2*Math.min(1,t*1.15);x.fillStyle='#EAF1F1';x.beginPath();x.arc(ex-10,CY,6,0,7);x.arc(ex+10,CY,6,0,7);x.fill();
+  x.font='400 34px Inter,sans-serif';x.textAlign='center';const non=d<.4,io=d>=1.7;
+  x.fillStyle='#94A9BE';x.fillText(non?'':io?'+':'δ+',AX,CY-118);x.fillStyle='#EAF1F1';x.fillText(non?'':io?'−':'δ−',BX,CY-140);
+  if(ion>0){x.globalAlpha=ion;x.strokeStyle='#C9D9E6';x.lineWidth=2.5;const br=(cx,r)=>{x.beginPath();x.moveTo(cx-r+14,CY-r);x.lineTo(cx-r,CY-r);x.lineTo(cx-r,CY+r);x.lineTo(cx-r+14,CY+r);x.moveTo(cx+r-14,CY-r);x.lineTo(cx+r,CY-r);x.lineTo(cx+r,CY+r);x.lineTo(cx+r-14,CY+r);x.stroke()};br(AX,78);br(BX,128);x.globalAlpha=1;x.lineWidth=1}
+  x.font='500 15px Inter,sans-serif';x.fillStyle='#94A9BE';x.textAlign='right';x.fillText(lab[0]==='H'&&lab[1]==='F'?'HF: ΔEN is above 1.7 but HF is still covalent':'',900,425)};
+const readout=d=>{const non=d<.4,io=d>=1.7;$('#dval').textContent=d.toFixed(2);$('#btype').textContent=non?'Nonpolar covalent':io?'Ionic':'Polar covalent';
+  $('#bdesc').textContent=non?'Electrons are shared almost equally, so there are no partial charges. Examples: H–H, C–H, Cl–Cl.':io?'The electron moves to the more electronegative atom, forming a cation and an anion held by electrostatic attraction. Example: Na⁺Cl⁻.':'Electrons are shared unequally, so partial charges δ+ and δ− form. Examples: H–Cl, O–H, C–O.';
+  const ip=100*(1-Math.exp(-d*d/4));$('#ipct').textContent=Math.round(ip)+'%';$('#ifill').style.width=ip+'%';$('#mark').style.left=`calc(13px + (100% - 26px) * ${d/3.3})`;$$('#ps button').forEach(b=>b.classList.toggle('sel',+b.dataset.i===pre))};
+const setD=(d,a,b,instant)=>{td=d;lab=[a,b];if(instant||reduce)cd=d;dirty=true;readout(d);if(reduce)drawESP();save()};
+rng.addEventListener('input',()=>{pre=-1;setD(+rng.value,'A','B',true)});
+$('#ps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pre=+b.dataset.i;const p=PRE[pre];rng.value=p[2];setD(p[2],p[0],p[1],reduce)});
+const tickESP=()=>{if(Math.abs(td-cd)>.003){cd+=(td-cd)*.12;dirty=true}else if(cd!==td){cd=td;dirty=true}if(dirty){dirty=false;drawESP()}};
+
+/* ---------- slides 8, 9 ---------- */
+$('#hx').innerHTML=[['HF',1.78,1.82],['HCl',0.96,1.08],['HBr',0.76,0.82],['HI',0.46,0.44]].map((r,i)=>`<div class="hr"><div><b>${r[0]}</b><svg width="${Math.round(30+r[2]*22)}" height="14"><path d="M2 7H${Math.round(26+r[2]*22)}M8 2v10M${Math.round(20+r[2]*22)} 2l8 5-8 5" fill="none" stroke="#B2CDDF" stroke-width="2"/></svg></div><div class="bs"><div class="b" style="width:${r[1]/2*100}%;background:#94A9BE;--d:${i*2}">${r[1].toFixed(2)}</div><div class="b" style="width:${r[2]/2*100}%;background:#EAF1F1;--d:${i*2+1}">${r[2].toFixed(2)} D</div></div></div>`).join('');
+$('#pka').innerHTML=[['Acetic acid','CH₃COOH',4.76,'1×'],['Chloroacetic acid','ClCH₂COOH',2.86,'≈ 80×'],['Dichloroacetic acid','Cl₂CHCOOH',1.29,'≈ 3,000×'],['Trichloroacetic acid','Cl₃CCOOH',0.65,'≈ 13,000×']].map((r,i)=>`<div class="rw"><p>${r[0]} · <span class="f">${r[1]}</span></p><em>${r[3]}</em><div class="tr"><div class="ab" style="width:${r[2]/5*82}%;--d:${i}"></div><span>${r[2].toFixed(2)}</span></div></div>`).join('');
+
+/* ---------- slide 10 ---------- */
+const fcs=$$('.fc');fcs.forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('flip');save()}));
+$('#rev').onclick=()=>{const all=fcs.every(c=>c.classList.contains('flip'));fcs.forEach(c=>c.classList.toggle('flip',!all));$('#rev').textContent=all?'Show all answers':'Hide answers';save()};
+
+
+/* ---------- slide 11 particle finale ---------- */
+const x11=mk('#cv11',1600,900,1.25);let EP=[],TS=[[[800,290]],[[800,290]]],ptr=null,endT=0,ph=0,phT=0,RIP=[];
+const PCOL=[[234,241,241],[201,217,230],[178,205,223],[148,169,190],[255,255,255]];
+const AMB=Array.from({length:120},()=>({x:Math.random()*1600,y:Math.random()*900,v:.1+Math.random()*.35,s:Math.random()*1.8+.4,a:Math.random()*.35+.08}));
+const sample=(txt,size)=>{const o=document.createElement('canvas');o.width=1600;o.height=900;const c=o.getContext('2d');c.font=`500 ${size}px "Bodoni Moda",Didot,serif`;const fs=Math.min(size,size*1380/c.measureText(txt).width);c.font=`500 ${fs}px "Bodoni Moda",Didot,serif`;c.textAlign='center';c.fillText(txt,800,390);
+  const d=c.getImageData(0,0,1600,900).data,T=[];for(let y=100;y<490;y+=4)for(let x=0;x<1600;x+=4)if(d[(y*1600+x)*4+3]>128)T.push([x,y]);return T.length?T.sort((p,q)=>p[0]-q[0]):[[800,290]]};
+const setTargets=()=>{const T=TS[ph],N=EP.length;EP.forEach((p,i)=>{const q=T[Math.floor(i*T.length/N)];p.tx=q[0];p.ty=q[1]})};
+const buildEnd=()=>{TS=[sample('Thank you',236),sample('Any questions?',236)];const N=Math.max(TS[0].length,TS[1].length);
+  while(EP.length<N)EP.push({x:800,y:290,vx:0,vy:0,c:PCOL[Math.floor(Math.random()*PCOL.length)],s:1.3+Math.random()*1.4,dl:Math.random()*900,ph:Math.random()*7});EP.length=N;setTargets()};
+const resetEnd=()=>{ph=0;setTargets();for(const p of EP){if(reduce){p.x=p.tx;p.y=p.ty;continue}const a=Math.random()*7,r=Math.abs(gauss())*90+20;p.x=800+Math.cos(a)*r*2.2;p.y=290+Math.sin(a)*r*.9;p.vx=-Math.sin(a)*6;p.vy=Math.cos(a)*3}endT=performance.now();phT=endT+8000;RIP=[]};
+const drawEnd=t=>{const x=x11;x.clearRect(0,0,1600,900);const el=t-endT;
+  for(const a of AMB){a.y-=a.v;if(a.y<-4){a.y=904;a.x=Math.random()*1600}x.fillStyle=`rgba(234,241,241,${a.a})`;x.fillRect(a.x,a.y,a.s,a.s)}
+  x.lineWidth=1;for(let k=0;k<3;k++){x.strokeStyle=`rgba(234,241,241,${.08-k*.02})`;x.beginPath();x.ellipse(800,300,560+k*90,150+k*40,(k%2?-1:1)*(.12+t*.00004*(k+1)),0,7);x.stroke()}
+  if(!reduce&&t>phT&&el>3000){ph=1-ph;setTargets();phT=t+(ph?6500:8000);for(const p of EP){p.vy-=2+Math.random()*7;p.vx+=gauss()*4}}
+  const auto=!ptr&&el>2600,F=ptr||(auto?[800+560*Math.sin(t*.0003),300+105*Math.sin(t*.00067)]:null),fr=ptr?1:.65;
+  for(const p of EP){let ax,ay;if(el<p.dl+500){const dx=p.x-800,dy=(p.y-290)*2.4,r=Math.hypot(dx,dy)||1;ax=-dy/r*.35-dx*.002;ay=dx/r*.15-(p.y-290)*.004}else{ax=(p.tx-p.x)*.05;ay=(p.ty-p.y)*.05}
+    if(F){const dx=F[0]-p.x,dy=F[1]-p.y,d=Math.hypot(dx,dy);if(d<170&&d>1){const f=(1-d/170)*2.2*fr;ax+=dx/d*f;ay+=dy/d*f;if(d<32){ax-=dx/d*2.8;ay-=dy/d*2.8}}}
+    p.vx=(p.vx+ax)*.84;p.vy=(p.vy+ay)*.84;p.x+=p.vx;p.y+=p.vy;const j=Math.sin(t*.003+p.ph)*.6;x.fillStyle=rgb(p.c,1,.9);x.fillRect(p.x+j,p.y-j,p.s,p.s)}
+  RIP=RIP.filter(r=>t-r.t<1100);for(const r of RIP){const g=(t-r.t)/1100;x.strokeStyle=`rgba(234,241,241,${.55*(1-g)})`;x.lineWidth=2;x.beginPath();x.arc(r.x,r.y,20+g*520,0,7);x.stroke()}x.lineWidth=1;
+  if(F){const g=x.createRadialGradient(F[0],F[1],4,F[0],F[1],120);g.addColorStop(0,'rgba(234,241,241,.25)');g.addColorStop(1,'rgba(234,241,241,0)');x.fillStyle=g;x.beginPath();x.arc(F[0],F[1],120,0,7);x.fill();sphere(x,F[0],F[1],24,[201,217,230],'F',24);x.font='600 12px Inter,sans-serif';x.fillStyle='#C9D9E6';x.textAlign='center';x.fillText('χ = 3.98',F[0],F[1]+44)}};
+const cv11=$('#cv11');
+const sp=e=>{const r=cv11.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1600,(e.clientY-r.top)/r.height*900]};
+cv11.addEventListener('pointermove',e=>{ptr=sp(e)});cv11.addEventListener('pointerleave',()=>{ptr=null});
+cv11.addEventListener('click',e=>{const[cx,cy]=sp(e);RIP.push({x:cx,y:cy,t:performance.now()});for(const p of EP){const dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1,f=Math.max(0,1-d/600)*40;p.vx+=dx/d*f+gauss()*4;p.vy+=dy/d*f+gauss()*4}});
+buildEnd();try{document.fonts.load('500 236px "Bodoni Moda"').then(()=>{buildEnd();if(cur===10)resetEnd()}).catch(()=>{})}catch(e){}
+
+/* ---------- render loop ---------- */
+const FIG={0:t=>{drawFlow();drawCloud(t)},1:drawIntro,4:t=>{if(v3)draw3D(t)},6:tickESP,10:drawEnd};
+const loop=t=>{FIG[cur]&&FIG[cur](t);if(!reduce)requestAnimationFrame(loop)};
+
+/* ---------- navigation ---------- */
+const BG=slides.map(s=>getComputedStyle(s).getPropertyValue('--bg').trim()||'#EAF1F1');
+const prog=$('#prog');prog.innerHTML=slides.map((s,i)=>`<i data-i="${i}" title="${s.dataset.t}" style="--pc:${BG[i]==='#596070'||BG[i]==='#757F99'?'#B2CDDF':BG[i]}"></i>`).join('');
+$('#ovg').innerHTML=slides.map((s,i)=>`<button data-i="${i}" style="background:${BG[i]};color:${BG[i]==='#596070'?'#EAF1F1':'#050608'}"><small>Slide ${i+1}</small><b>${s.dataset.t}</b></button>`).join('');
+let busy=0;const wipe=$('#wipe');
+const swap=i=>{slides.forEach((s,k)=>s.classList.toggle('on',k===i));cur=i;
+  $$('#prog i').forEach((d,k)=>d.classList.toggle('done',k<=i));$('#cnt').textContent=(i+1)+' / '+N;const s=slides[i];
+  $('#nh').textContent='Speaker notes · '+s.dataset.t;$('#nt').textContent=s.dataset.n;
+  $$('#ovg button').forEach((b,k)=>b.classList.toggle('cur',k===i));if(i===6)dirty=true;if(i===10)resetEnd();if(reduce&&FIG[i])FIG[i](0);save()};
+const go=(i,instant)=>{i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
+  if(instant||reduce||cur<0||Date.now()<busy){swap(i);return}
+  const back=i<cur;wipe.classList.remove('run','back');void wipe.offsetWidth;wipe.classList.add('run');if(back)wipe.classList.add('back');
+  busy=Date.now()+760;setTimeout(()=>swap(i),760);setTimeout(()=>wipe.classList.remove('run','back'),1600)};
+prog.addEventListener('click',e=>{if(e.target.dataset.i)go(+e.target.dataset.i)});
+$('#ovg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ov(false);go(+b.dataset.i)}});
+const ov=b=>{$('#ov').classList.toggle('show',b);$('#bo').classList.toggle('on',b)};
+let pending=0;
+const step=d=>{const base=Date.now()<busy?pending:cur;pending=Math.max(0,Math.min(N-1,base+d));go(pending)};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#bn').onclick=()=>{$('#bn').classList.toggle('on',$('#notes').classList.toggle('show'))};
+$('#bo').onclick=()=>ov(!$('#ov').classList.contains('show'));
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),4500)};
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const noFS='Full screen is not available here. Open index.html directly in Chrome, Edge or Safari. On iPhone: tap Share, then Add to Home Screen, and open it from there.';
+$('#fs').onclick=()=>{const d=document,el=d.documentElement;try{if(fsEl()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}const rq=el.requestFullscreen||el.webkitRequestFullscreen;if(!rq){toast(noFS);return}const r=rq.call(el);if(r&&r.catch)r.catch(()=>toast(noFS))}catch(e){toast(noFS)}};
+const fsUI=()=>{const on=!!fsEl();$('#fs span').textContent=on?'Exit full screen':'Full screen';$('#fs').setAttribute('aria-label',on?'Exit full screen':'Full screen');setTimeout(fit,100)};
+document.addEventListener('fullscreenchange',fsUI);document.addEventListener('webkitfullscreenchange',fsUI);
+let t0=0,acc=0,run=false;const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+$('#tm').onclick=()=>{if(run){acc+=Date.now()-t0;run=false}else{t0=Date.now();run=true}$('#tm').classList.toggle('on',run)};
+setInterval(()=>{$('#tm').textContent=fmt(acc+(run?Date.now()-t0:0))},500);
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const k=e.key;
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();step(1)}else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();step(-1)}
+  else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(N-1)}
+  else if(k==='n'||k==='N')$('#bn').click();else if(k==='o'||k==='O')$('#bo').click();else if(k==='f'||k==='F')$('#fs').click();else if(k==='t'||k==='T')$('#tm').click();else if(k==='Escape')ov(false)});
+let wl=0;addEventListener('wheel',e=>{if($('#ov').classList.contains('show'))return;if(Math.abs(e.deltaY)>25||Math.abs(e.deltaX)>25){const t=Date.now();if(t-wl>1300){wl=t;step((e.deltaY||e.deltaX)>0?1:-1)}}},{passive:true});
+let sw=null;$('#deck').addEventListener('pointerdown',e=>{if(e.target.closest('input,button,canvas#cv5,canvas#cv11'))return;sw=e.clientX});
+$('#deck').addEventListener('pointerup',e=>{if(sw===null)return;const d=e.clientX-sw;sw=null;if(Math.abs(d)>60)step(d<0?1:-1)});
+
+/* ---------- state ---------- */
+function save(){window.claude?.hot?.snapshot?.(()=>({i:cur,d:td,pre,lab,v3,f:fcs.map(c=>c.classList.contains('flip'))}))}
+const start=(s={})=>{
+  if(typeof s.d==='number'){pre=s.pre??-1;rng.value=s.d;setD(s.d,(s.lab||['A','B'])[0],(s.lab||['A','B'])[1],true)}else setD(.96,'H','Cl',true);
+  if(s.v3)setView(true);(s.f||[]).forEach((v,k)=>fcs[k]&&fcs[k].classList.toggle('flip',!!v));
+  go(s.i>0?s.i:0,true);requestAnimationFrame(loop);if(reduce){drawFlow();drawCloud(0);drawIntro(0);drawESP();$('#mo').style.display='';setTimeout(()=>toast('Animations are turned off in this computer’s settings, so the slides are shown without motion. Click “Turn on animations” in the bottom bar to see them.'),900)}};
+$('#mo').onclick=()=>{document.documentElement.classList.add('motion');try{localStorage.setItem('motion','1')}catch(e){}$('#mo').style.display='none';const was=reduce;reduce=false;if(was){if(cur===10)resetEnd();requestAnimationFrame(loop)}const c=slides[cur];c.classList.remove('on');void c.offsetWidth;c.classList.add('on')};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
